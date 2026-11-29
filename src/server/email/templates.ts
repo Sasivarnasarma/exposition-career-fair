@@ -32,7 +32,7 @@ const copy: Record<EmailKind, Copy> = {
       "Your Career Fair information has been saved. Please verify your email address so the organising team can confirm that it belongs to you.",
     action: "Verify my email",
     explanation:
-      "Pre-registration and email verification are separate steps. Neither guarantees an interview, a position, or participation by a particular employer.",
+      "Pre-registration and email verification are separate steps. Every registered participant can take part in an interview at the Career Fair. Employment is not guaranteed.",
     ignore:
       "If you did not pre-register, do not use this link. You can ignore this message.",
   },
@@ -44,7 +44,7 @@ const copy: Record<EmailKind, Copy> = {
       "Use the link below to verify the email address on your Career Fair pre-registration. Your saved registration remains separate from its email-verification status.",
     action: "Verify my email",
     explanation:
-      "Email verification confirms ownership of this address. It does not guarantee an interview or a position.",
+      "Email verification confirms ownership of this address. Every registered participant can take part in an interview at the Career Fair. Employment is not guaranteed.",
     ignore:
       "If you did not request this email, do not use this link. You can ignore this message.",
   },

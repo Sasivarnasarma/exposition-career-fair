@@ -35,7 +35,11 @@ test("candidate confirmation distinguishes persistence, verification and opportu
     message.text,
     /Pre-registration and email verification are separate/,
   );
-  assert.match(message.text, /Neither guarantees an interview/);
+  assert.match(
+    message.text,
+    /Every registered participant can take part in an interview/,
+  );
+  assert.match(message.text, /Employment is not guaranteed/);
   assert.match(message.html, /EXPO-2027-EXAMPLE/);
   assert.throws(() =>
     renderEmail({ ...base, reference: "", kind: "REGISTRATION_CONFIRMATION" }),

@@ -12,7 +12,7 @@ const sections = [
   ],
   [
     "Why we use it",
-    "We use these details to organise the Career Fair, prepare candidate information, communicate about your registration, verify email ownership, and understand participation. Event-update consent is optional and recorded separately from privacy agreement. Pre-registration does not guarantee an interview or employment.",
+    "We use these details to organise the Career Fair, prepare candidate information, communicate about your registration, verify email ownership, and understand participation. Event-update consent is optional and recorded separately from privacy agreement. Every registered participant can take part in an interview at the Career Fair. Employment is not guaranteed.",
   ],
   [
     "Access and employer sharing",

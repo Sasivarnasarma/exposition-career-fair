@@ -55,9 +55,9 @@ async function Receipt() {
               </div>
             </div>
             <p className="text-sm leading-7 text-muted-foreground">
-              Pre-registration does not guarantee an interview or a position.
-              Your confirmation email includes a link to verify your email
-              address.
+              Every registered participant can take part in an interview at the
+              Career Fair. Employment is not guaranteed. Your confirmation email
+              includes a link to verify your email address.
             </p>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">
               Email delivery may take a few minutes. Your registration is

@@ -228,7 +228,7 @@ export function VerificationScreen() {
             <div className="rounded-2xl border border-primary/25 bg-primary/5 p-5 text-sm leading-7">
               {outcome === "already-verified"
                 ? "This email address was already verified. You do not need to verify it again."
-                : "Email verification is complete. Your pre-registration remains separate from interview selection and job offers."}
+                : "Email verification is complete. Every registered participant can take part in an interview at the Career Fair. Employment is not guaranteed."}
             </div>
           ) : outcome === "invalid" ? (
             <p className="rounded-2xl border border-border p-5 text-sm leading-7">

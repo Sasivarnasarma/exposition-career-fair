@@ -1,6 +1,5 @@
 "use client";
 import { PrivacyNoticeTrigger } from "@/components/privacy/notice-dialog";
-import { site } from "@/config/site";
 import { universitySuggestions } from "@/config/university-suggestions";
 import { useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
@@ -404,7 +403,7 @@ export function ReviewStep({
               line ? (
                 <p
                   key={index}
-                  className="text-sm leading-7 break-words text-muted-foreground"
+                  className="text-sm leading-7 wrap-break-word text-muted-foreground"
                 >
                   {line}
                 </p>
@@ -483,26 +482,15 @@ export function ReviewStep({
           <GroupError name="additional.privacyAgreed" />
         </div>
       </div>
-      {site.whatsappCommunityUrl && (
-        <a
-          href={site.whatsappCommunityUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center rounded-lg text-sm text-primary underline underline-offset-4"
-        >
-          Join the WhatsApp community (optional)
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      )}
       <div className="flex items-start gap-3 rounded-2xl bg-primary/5 p-4">
         <HeartHandshake
           aria-hidden
           className="mt-1 size-5 shrink-0 text-primary"
         />
         <p className="text-xs leading-6 text-muted-foreground">
-          Pre-registration helps the organisers prepare for the event. It does
-          not guarantee an interview or a job, and does not give permission for
-          future employer sharing.
+          Every registered participant can take part in an interview at the
+          Career Fair. Employment is not guaranteed. Registration does not give
+          permission for future employer sharing.
         </p>
       </div>
     </div>
