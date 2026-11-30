@@ -1,9 +1,14 @@
 import Link from "next/link";
+import { publicPageMetadata } from "@/config/seo";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/card";
 import { PrivacyNoticeContent } from "@/components/privacy/notice-content";
-export const metadata: Metadata = { title: "Privacy notice" };
+export const metadata: Metadata = publicPageMetadata(
+  "/privacy",
+  "Privacy Notice | Exposition Career Fair",
+  "Learn how Exposition Career Fair collects, uses and protects registration information, including consent, retention and your choices.",
+);
 export default function PrivacyPage() {
   return (
     <main

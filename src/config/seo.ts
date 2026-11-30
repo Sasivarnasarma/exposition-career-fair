@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { site } from "./site";
+
+export const canonicalOrigin = "https://careerfair.exposition.lk";
+export const siteDescription = `Register for Exposition Career Fair ${site.year}, organised by IMSSA at the University of Kelaniya in collaboration with IEEE Sri Lanka.`;
+export const socialImage = {
+  url: "/images/brand/career-fair-social.png",
+  width: 1200,
+  height: 630,
+  alt: `Exposition Career Fair ${site.year}, Issue 22 — connecting university talent with industry`,
+};
+
+export function searchIndexingEnabled(
+  source: Record<string, string | undefined> = process.env,
+) {
+  return (
+    source.NODE_ENV === "production" &&
+    (!source.VERCEL_ENV || source.VERCEL_ENV === "production")
+  );
+}
+
+export function publicPageMetadata(
+  path: string,
+  title: string,
+  description: string,
+): Metadata {
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "en_LK",
+      siteName: site.name,
+      title,
+      description,
+      url: path,
+      images: [socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [socialImage.url],
+    },
+  };
+}
+
+export const websiteStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${canonicalOrigin}/#website`,
+  url: canonicalOrigin + "/",
+  name: site.name,
+  description: siteDescription,
+  inLanguage: "en",
+};

@@ -1,3 +1,4 @@
+import { publicPageMetadata } from "@/config/seo";
 import type { Metadata } from "next";
 import { site } from "@/config/site";
 import { Suspense } from "react";
@@ -9,7 +10,11 @@ import { RegistrationSkeleton } from "@/components/registration/loading-skeleton
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 export const metadata: Metadata = {
-  title: "Pre-registration",
+  ...publicPageMetadata(
+    "/register",
+    `Register | ${site.name} ${site.year}`,
+    "Register your contact details, academic background and career preferences for Exposition Career Fair. Candidates do not need an account.",
+  ),
   robots: { index: false, follow: false },
 };
 export const instant = false;

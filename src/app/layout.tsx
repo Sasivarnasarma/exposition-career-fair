@@ -1,4 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import {
+  canonicalOrigin,
+  siteDescription,
+  socialImage,
+  searchIndexingEnabled,
+} from "@/config/seo";
 import { DM_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { QaWebVitals } from "@/components/providers/qa-web-vitals";
@@ -10,13 +16,48 @@ const interfaceFont = DM_Sans({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0c0c0c",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(canonicalOrigin),
+  applicationName: "Exposition Career Fair",
+  category: "education",
+  authors: [
+    { name: "Sasivarnasarma", url: "https://github.com/Sasivarnasarma" },
+  ],
+  creator: "Exposition Career Fair organising committee",
+  formatDetection: { telephone: false },
+  robots: {
+    index: searchIndexingEnabled(),
+    follow: true,
+    googleBot: {
+      index: searchIndexingEnabled(),
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_LK",
+    siteName: "Exposition Career Fair",
+    title: "Exposition Career Fair",
+    description: siteDescription,
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Exposition Career Fair",
+    description: siteDescription,
+    images: [socialImage.url],
+  },
   title: {
     default: "Exposition Career Fair",
     template: "%s | Exposition Career Fair",
   },
-  description:
-    "Exposition Career Fair — connecting university talent with the professional world.",
+  description: siteDescription,
 };
 
 export default function RootLayout({

@@ -106,3 +106,9 @@ Only super administrators can view team access, invite organisers, revoke invita
 `pnpm assets:report` measures source photos and all generated production JS/CSS/font files after a build. Combined chunk totals are not per-route transfer sizes. Real browser tests are still required for layout shifts, animation cost, mobile/tablet layouts, reduced motion and accessibility.
 
 Response headers restrict resource origins, embedding, object content, form destinations, content sniffing and unused browser permissions. API and private workflow routes receive no-referrer, noindex and private/no-store headers. HTTPS production also enables HSTS. The CSP explicitly permits Cloudflare challenge scripts/frames. It retains inline bootstrap scripts/styles for Cache Components and Motion; it is a baseline policy rather than a nonce-based strict CSP. Production does not permit eval. A nonce strategy would require revisiting partial prerendering, so validate browser compatibility on staging before launch.
+
+## Search and social previews
+
+Public metadata uses `https://careerfair.exposition.lk` as the canonical origin, with route-specific canonical URLs, Open Graph/Twitter previews, branded icons and a shared 1200×630 PNG. The sitemap contains the homepage and Privacy Notice. Registration, receipts, verification and organiser routes retain noindex rules. Development and Vercel preview environments disable indexing and publish an empty sitemap. Robots directives guide crawlers and do not replace authentication.
+
+After deployment, verify the public social image, icons, `robots.txt` and `sitemap.xml`, then submit the sitemap in the domain’s Search Console account. Search ownership verification requires an organiser-provided token. Event rich-result markup is deferred until the event date and venue are confirmed; no dates, offers or employer participation are invented.

@@ -1,3 +1,8 @@
+import {
+  publicPageMetadata,
+  siteDescription,
+  websiteStructuredData,
+} from "@/config/seo";
 import type { Metadata } from "next";
 import {
   ArrowDown,
@@ -17,20 +22,21 @@ import { RegistrationLink } from "@/components/landing/registration-link";
 import { Reveal } from "@/components/landing/reveal";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: { absolute: `${site.name} ${site.year} | ${site.edition}` },
-  description: `Explore career paths and connect with the professional world at ${site.name} ${site.year}, organised by IMSSA, ${site.university}, in collaboration with ${site.collaborator}.`,
-  openGraph: {
-    title: `${site.name} ${site.year}`,
-    description:
-      "Your next career opportunity starts here. Explore the Exposition Career Fair.",
-    type: "website",
-  },
-};
+export const metadata: Metadata = publicPageMetadata(
+  "/",
+  `${site.name} ${site.year} | ${site.edition}`,
+  siteDescription,
+);
 
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteStructuredData).replace(/</g, "\u003c"),
+        }}
+      />
       <section
         aria-labelledby="hero-title"
         className="site-container pt-10 pb-14 sm:pt-16 lg:pt-20 lg:pb-20"
