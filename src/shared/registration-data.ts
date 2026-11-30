@@ -1,16 +1,40 @@
 import { z } from "zod";
 import { normalizeEmail } from "./normalization";
 
+const singleLine = /^[^\u0000-\u001f\u007f-\u009f]*$/u;
 const text = z
   .string()
   .trim()
   .min(1, "Please complete this field")
-  .max(200, "Please use no more than 200 characters");
-const optionalText = z.string().trim().max(200).optional();
+  .max(200, "Please use no more than 200 characters")
+  .regex(singleLine, "Use a single line without control characters");
+const optionalText = z
+  .string()
+  .trim()
+  .max(200)
+  .regex(singleLine, "Use a single line without control characters")
+  .optional();
 const url = z
-  .url()
+  .string()
+  .trim()
   .max(2048)
-  .refine((value) => /^https?:\/\//i.test(value))
+  .refine((value) => {
+    if (
+      !/^https?:\/\//i.test(value) ||
+      /[\u0000-\u0020\u007f-\u009f]/u.test(value)
+    )
+      return false;
+    try {
+      const parsed = new URL(value);
+      return (
+        ["https:", "http:"].includes(parsed.protocol) &&
+        !parsed.username &&
+        !parsed.password
+      );
+    } catch {
+      return false;
+    }
+  }, "Enter a valid HTTP or HTTPS URL without embedded credentials")
   .optional();
 export const registrationDataSchema = z
   .object({
@@ -23,7 +47,7 @@ export const registrationDataSchema = z
           .trim()
           .min(7)
           .max(30)
-          .regex(/^\+?[\d\s().-]+$/)
+          .regex(/^\+?[\d ().-]+$/, "Please enter a valid contact number")
           .refine(
             (value) => {
               const digits = value.replace(/\D/g, "");

@@ -125,7 +125,11 @@ export function hasRegistrationInput(values: RegistrationDraft): boolean {
 export function draftPayload(values: RegistrationDraft) {
   const { academic, personal } = values;
   const optionalNumber = (value: string) =>
-    value.trim() === "" ? undefined : Number(value);
+    value.trim() === ""
+      ? undefined
+      : /^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(value.trim())
+        ? Number(value)
+        : NaN;
   return {
     personal: {
       ...personal,
@@ -137,7 +141,7 @@ export function draftPayload(values: RegistrationDraft) {
       institutionId: academic.institutionId || undefined,
       facultyId: academic.facultyId || undefined,
       degreeProgrammeId: academic.degreeProgrammeId || undefined,
-      graduationYear: academic.graduationYear.trim()
+      graduationYear: /^\d{4}$/.test(academic.graduationYear.trim())
         ? Number(academic.graduationYear)
         : NaN,
       gpa: optionalNumber(academic.gpa),

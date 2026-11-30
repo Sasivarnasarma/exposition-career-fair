@@ -31,6 +31,7 @@ export function PersonalStep({ options }: { options: RegistrationOptions }) {
         name="personal.phone"
         label="Contact number"
         type="tel"
+        inputMode="tel"
         autoComplete="tel"
         maxLength={30}
       />
@@ -130,7 +131,8 @@ export function AcademicStep({ options }: { options: RegistrationOptions }) {
         type="number"
         inputMode="numeric"
         min={1950}
-        max={2200}
+        max={year === "year-graduate" ? new Date().getUTCFullYear() : 2200}
+        step={1}
         hint={
           year === "year-graduate"
             ? "Enter the year you completed your degree."

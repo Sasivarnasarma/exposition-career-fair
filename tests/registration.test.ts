@@ -269,3 +269,241 @@ test("an untouched country-code prefix does not trigger a leave warning, while u
   selected.preferences.positionIds = ["software-engineer"];
   assert.equal(hasRegistrationInput(selected), true);
 });
+
+test("registration rejects wrong types, overlong inputs, unknown fields and invalid numeric ranges", () => {
+  const base = registrationDataSchema.parse(draftPayload(draft()));
+  for (const graduationYear of [1949, 2201, 2026.5, NaN, Infinity, "2026"]) {
+    assert.equal(
+      registrationDataSchema.safeParse({
+        ...base,
+        academic: {
+          ...base.academic,
+          academicYearId: "year-other",
+          graduationYear,
+        },
+      }).success,
+      false,
+    );
+  }
+  for (const gpa of [-0.01, 99.01, 3.141, NaN, Infinity, "3.5"]) {
+    assert.equal(
+      registrationDataSchema.safeParse({
+        ...base,
+        academic: { ...base.academic, gpa },
+      }).success,
+      false,
+    );
+  }
+  for (const [field, value] of [
+    ["fullName", " ".repeat(8)],
+    ["fullName", "x".repeat(201)],
+    ["email", "invalid"],
+    ["phone", "+94"],
+    ["phone", "1".repeat(16)],
+    ["phone", "+94\n771234567"],
+    ["phone", "call-me"],
+  ]) {
+    assert.equal(
+      registrationDataSchema.safeParse({
+        ...base,
+        personal: { ...base.personal, [field]: value },
+      }).success,
+      false,
+      field,
+    );
+  }
+  assert.equal(
+    registrationDataSchema.safeParse({ ...base, role: "SUPER_ADMIN" }).success,
+    false,
+  );
+  assert.equal(
+    registrationDataSchema.safeParse({
+      ...base,
+      personal: { ...base.personal, admin: true },
+    }).success,
+    false,
+  );
+  for (const field of ["accurate", "privacyAgreed", "updates"]) {
+    assert.equal(
+      registrationDataSchema.safeParse({
+        ...base,
+        additional: { ...base.additional, [field]: "true" },
+      }).success,
+      false,
+    );
+  }
+});
+
+test("profile URLs reject unsafe schemes, credentials and embedded whitespace", () => {
+  const base = registrationDataSchema.parse(draftPayload(draft()));
+  for (const field of ["linkedInUrl", "portfolioUrl"]) {
+    for (const value of [
+      "javascript:alert(1)",
+      "https:example.org",
+      "data:text/html,test",
+      "ftp://example.org/file",
+      "https://user:secret@example.org",
+      "https://example.org/a\nb",
+      "https://example.org/a b",
+      "https://example.org/" + "x".repeat(2048),
+    ]) {
+      assert.equal(
+        registrationDataSchema.safeParse({
+          ...base,
+          personal: { ...base.personal, [field]: value },
+        }).success,
+        false,
+      );
+    }
+    assert.equal(
+      registrationDataSchema.safeParse({
+        ...base,
+        personal: {
+          ...base.personal,
+          [field]: "https://example.org/profile?one=1&two=2",
+        },
+      }).success,
+      true,
+    );
+  }
+});
+
+test("single-line text preserves Unicode and punctuation but rejects control characters", () => {
+  const base = registrationDataSchema.parse(draftPayload(draft()));
+  assert.equal(
+    registrationDataSchema.safeParse({
+      ...base,
+      personal: { ...base.personal, fullName: "සිංහල தமிழ் O’Connor-Smith" },
+    }).success,
+    true,
+  );
+  for (const control of ["\u0000", "\n", "\t", "\u007f", "\u0085"]) {
+    assert.equal(
+      registrationDataSchema.safeParse({
+        ...base,
+        personal: {
+          ...base.personal,
+          fullName: "Example" + control + "Candidate",
+        },
+      }).success,
+      false,
+    );
+    assert.equal(
+      registrationDataSchema.safeParse({
+        ...base,
+        academic: {
+          ...base.academic,
+          specialization: "Data" + control + "Science",
+        },
+      }).success,
+      false,
+    );
+  }
+});
+
+test("selection counts, Other values and first preference cannot bypass shared validation", () => {
+  const base = registrationDataSchema.parse(draftPayload(draft()));
+  for (const patch of [
+    { positionIds: [] },
+    { positionIds: Array(41).fill("software-engineer") },
+    { opportunityIds: [] },
+    { opportunityIds: Array(8).fill("internship") },
+    { firstPreferencePositionId: "unselected" },
+    {
+      positionIds: ["other"],
+      firstPreferencePositionId: "other",
+      otherPosition: "   ",
+    },
+  ])
+    assert.equal(
+      registrationDataSchema.safeParse({
+        ...base,
+        preferences: { ...base.preferences, ...patch },
+      }).success,
+      false,
+    );
+  assert.equal(
+    registrationDataSchema.safeParse({
+      ...base,
+      additional: {
+        ...base.additional,
+        referralSourceId: "referral-other",
+        referralOther: " ",
+      },
+    }).success,
+    false,
+  );
+  assert.equal(
+    registrationDataSchema.safeParse({
+      ...base,
+      additional: { ...base.additional, accurate: false },
+    }).success,
+    false,
+  );
+  assert.equal(
+    registrationDataSchema.safeParse({
+      ...base,
+      additional: { ...base.additional, privacyAgreed: false },
+    }).success,
+    false,
+  );
+});
+
+test("browser numeric conversion rejects hexadecimal, scientific notation and fractional years", () => {
+  for (const value of ["0x7ea", "2.026e3", "2026.0", "2026.5", ""]) {
+    const values = draft();
+    values.academic.graduationYear = value;
+    assert.equal(
+      registrationDataSchema.safeParse(draftPayload(values)).success,
+      false,
+    );
+  }
+  for (const value of ["0x4", "3e0", "3.141"]) {
+    const values = draft();
+    values.academic.gpa = value;
+    assert.equal(
+      registrationDataSchema.safeParse(draftPayload(values)).success,
+      false,
+    );
+  }
+});
+
+test("ordinary decimal GPA forms remain accepted", () => {
+  for (const value of [".5", "0.50", "3.", "3.00"]) {
+    const values = draft();
+    values.academic.gpa = value;
+    assert.equal(
+      registrationDataSchema.safeParse(draftPayload(values)).success,
+      true,
+    );
+  }
+});
+
+test("invalid public registration requests fail before database or challenge work", async () => {
+  const { handleRegistration } =
+    await import("../src/server/registrations/handler");
+  Object.assign(process.env, {
+    NEXT_PUBLIC_APP_URL: "http://localhost:3000",
+    REGISTRATION_DEV_PREVIEW: "true",
+    DATABASE_URL: "postgresql://example:placeholder@127.0.0.1:1/unreachable",
+  });
+  const base = registrationDataSchema.parse(draftPayload(draft()));
+  const response = await handleRegistration(
+    new Request("http://localhost:3000/api/registrations", {
+      method: "POST",
+      headers: {
+        origin: "http://localhost:3000",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        data: { ...base, academic: { ...base.academic, gpa: 100 } },
+        idempotencyKey: randomUUID(),
+        turnstileToken: "invalid-token",
+      }),
+    }),
+  );
+  assert.equal(response.status, 400);
+  const result = await response.json();
+  assert.equal(result.error.code, "INVALID_REQUEST");
+  assert.ok(result.error.fieldErrors["academic.gpa"]);
+});
