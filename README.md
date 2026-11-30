@@ -1,114 +1,269 @@
+<div align="center">
+
+<img src="public/images/brand/exposition-issue-22-email.png" alt="Exposition Issue 22" width="360" />
+
 # Exposition Career Fair
 
-Standalone site planned for https://careerfair.exposition.lk.
+**Connecting university talent with the professional world.**
 
-## Development
+A standalone Career Fair portal for candidates and the organising team.<br />
+Built for Exposition Issue 22 at the University of Kelaniya, in collaboration with IEEE Sri Lanka.
 
-Requires Node.js 22.12+ and pnpm. Use the pnpm version in package.json.
+![Next.js](https://img.shields.io/badge/Next.js-16-0c0c0c?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?logo=postgresql&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-f69220?logo=pnpm&logoColor=black)
+
+[Career Fair](https://careerfair.exposition.lk) · [Exposition](https://exposition.lk) · [Get started](#get-started) · [Configuration](#configuration) · [Deployment](#deployment)
+
+</div>
+
+---
+
+## The experience
+
+### For candidates
+
+An accessible, responsive four-step form collects personal details, academic background and career preferences. Candidates review their information, complete a security check and receive a registration reference. No candidate account is required.
+
+- Searchable university suggestions with free-text entry for unlisted institutions.
+- Multiple career interests and opportunity types, with one first preference.
+- Optional GPA, profile links and Career Fair updates.
+- Session-only draft recovery, inline validation and linked error summaries.
+- Confirmation and verification emails with Exposition branding.
+- A WhatsApp community action after successful registration.
+
+Every registered participant can take part in an interview at the Career Fair. Employment is not guaranteed.
+
+### For organisers
+
+The protected workspace helps authorised organisers prepare for the event:
+
+- View event statistics and registration breakdowns.
+- Search, filter and review candidate records.
+- Export filtered or event-wide CSV files.
+- Review invitation and email-delivery status.
+- Work with mobile card views, desktop tables and pagination.
+
+Candidate records are read-only, and access is checked on the server.
+
+## Built with
+
+| Layer            | Technology                                           |
+| ---------------- | ---------------------------------------------------- |
+| Application      | Next.js App Router, React, TypeScript                |
+| Interface        | Tailwind CSS, Radix UI, Motion, Lucide               |
+| Forms            | React Hook Form and Zod                              |
+| Database         | PostgreSQL, Prisma and the pg adapter                |
+| Authentication   | Better Auth with database-backed sessions            |
+| Email            | Resend with a durable delivery queue                 |
+| Abuse protection | Cloudflare Turnstile and database-backed rate limits |
+| Hosting          | Vercel, with Supabase PostgreSQL                     |
+
+The interface follows Exposition’s black, gold and ivory identity, using real previous-fair photography, responsive images, purposeful motion and reduced-motion support.
+
+## Get started
+
+### 1. Install dependencies
+
+Use **Node.js 22.12+** and the **pnpm version pinned in `package.json`**.
 
 ```sh
 pnpm install
+cp .env.example .env.local
+```
+
+Fill in `.env.local` using the configuration reference below. Keep environment files and database certificates out of Git.
+
+### 2. Prepare the database
+
+Confirm that the connection points to the intended database before running these commands.
+
+```sh
+pnpm db:generate
+pnpm db:validate
+pnpm db:deploy
+pnpm db:seed
+```
+
+Migrations create the schema. Seeding adds missing event and form catalogs without resetting existing operator settings. A newly seeded event starts with registration closed.
+
+### 3. Provision the initial super administrator
+
+After applying migrations, confirm the command is connected to the intended database, then run it in an interactive terminal:
+
+```sh
+pnpm admin:provision
+```
+
+Enter a display name, email address and password when prompted. The password is hidden and must contain **12–128 characters**. The command creates the initial active super-administrator account, hashes its password and records the provisioning action.
+
+- Running it again for the same eligible account leaves its credentials unchanged.
+- It does not promote an existing ordinary account or create another super administrator when one already exists.
+- Operational scripts load `.env.local` and `.env`; explicitly supply production environment values when provisioning production. They do not automatically load `.env.production.local`.
+- For secure automation, `pnpm admin:provision --stdin` accepts a JSON object with `name`, `email` and `password`. Keep credentials out of command arguments, shell history and tracked files.
+
+Once provisioned, sign in at `/admin/login`. Use the organiser workspace to invite additional administrators.
+
+### 4. Start development
+
+```sh
 pnpm dev
 ```
 
-## Code quality
+Open [localhost:3000](http://localhost:3000). The organiser sign-in page is at `/admin/login`.
 
-| Command             | Purpose                                                                |
-| ------------------- | ---------------------------------------------------------------------- |
-| `pnpm lint`         | Check Next.js, React, and TypeScript lint rules; fail on warnings      |
-| `pnpm lint:fix`     | Apply available ESLint fixes                                           |
-| `pnpm format`       | Format files and sort Tailwind classes                                 |
-| `pnpm format:check` | Check formatting without changing files                                |
-| `pnpm typecheck`    | Generate Next.js route types and run TypeScript without emitting files |
-| `pnpm check`        | Run formatting, lint, and type checks                                  |
-| `pnpm check:ci`     | Run all checks followed by a production build                          |
+## Configuration
 
-Run `pnpm check` before committing and `pnpm check:ci` before deployment.
-Prettier uses two spaces, double quotes, semicolons, and LF line endings.
-Generated output, environment files, and static assets are excluded from formatting.
-ESLint retains Next.js Core Web Vitals and TypeScript rules; formatting is handled by Prettier.
+Use [.env.example](.env.example) as the complete reference. Values prefixed with `NEXT_PUBLIC_` are public and embedded into browser bundles at build time. Rebuild after changing them.
 
-## Foundation
+| Area               | Environment variables                                                                   | Notes                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Application        | `NEXT_PUBLIC_APP_URL`, `BETTER_AUTH_URL`                                                | Use the canonical HTTPS origin in production.                                          |
+| Database           | `DATABASE_URL`, `DIRECT_DATABASE_URL`, `DATABASE_POOL_MAX`                              | The direct/session URL is optional for migrations.                                     |
+| Database TLS       | `DATABASE_CA_CERT`, `DATABASE_CA_CERT_FILE`                                             | Inline PEM takes precedence over a local file. Remote connections verify certificates. |
+| Signing            | `BETTER_AUTH_SECRET`, `RATE_LIMIT_SECRET`, `REGISTRATION_RECEIPT_SECRET`                | Use separate random values of at least 32 characters.                                  |
+| Turnstile          | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `TURNSTILE_ALLOWED_HOSTNAMES` | Hostnames are comma-separated. Production rejects public test keys.                    |
+| Registration       | `REGISTRATION_EVENT_ID`, `REGISTRATION_DEV_PREVIEW`                                     | Preview submission is development-only and still checks event availability.            |
+| Email sender       | `RESEND_API_KEY`, `EMAIL_FROM`                                                          | Alternatively use `RESEND_FROM_EMAIL` and `FROM_NAME`. The sender must be verified.    |
+| Email operations   | `EMAIL_DELIVERY_ENABLED`, `EMAIL_PAYLOAD_SECRET`, `CRON_SECRET`                         | Payload encryption requires exactly 64 hexadecimal characters.                         |
+| Email branding     | `EMAIL_LOGO_URL`                                                                        | Optional PNG logo URL. Keep the WhatsApp icon in the same asset directory.             |
+| Community          | `NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL`                                                    | Enables the community action and candidate-email link.                                 |
+| Local email checks | `EMAIL_TEST_RECIPIENT`                                                                  | Restricts non-production live delivery to an approved recipient.                       |
+| Proxy integration  | `TRUSTED_CLIENT_IP_HEADER`                                                              | Leave unset until the hosting proxy is verified to replace this header.                |
 
-- Next.js App Router, React, TypeScript, Tailwind CSS
-- shadcn/ui configuration and styling utilities, Radix UI, Lucide, Motion, Sonner
-- React Hook Form and Zod
-- PostgreSQL with Prisma and the pg adapter
-- Better Auth for administrator authentication
-- Resend for transactional email
+<details>
+<summary><strong>Certificate content, secrets and environment loading</strong></summary>
 
-Copy `.env.example` to `.env.local` and provide real values when configuring services. Credentials must remain on the server. The PostgreSQL schema, seed catalogs, transactional persistence, and infrastructure checks are implemented. Administrator authentication, session authorization, and Turnstile enforcement are implemented. The four-step registration flow, guarded submission endpoint, and signed receipt are implemented. Public registration is enabled. The admin dashboard and CSV exports are implemented.
+`DATABASE_CA_CERT` accepts the complete PEM certificate with actual line breaks or literal `\n` separators. Application connections use it directly; Prisma migration commands temporarily materialise it as a certificate file and clean it up on exit. Certificate verification remains enabled.
 
-## Administrator access
+Generate a fresh random secret with:
 
-Admins can view registrations, statistics, and export CSV. A manually provisioned super admin can additionally manage admins. Public admin sign-up is disabled.
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
 
-## Database commands
+Run the command separately for each signing secret. Its 64-character hexadecimal output also fits `EMAIL_PAYLOAD_SECRET`.
 
-Use `pnpm db:generate`, `pnpm db:validate`, `pnpm db:check`, `pnpm db:deploy`, and `pnpm db:seed` for database setup. Review the target database before applying migrations. Keep credentials and certificate configuration in ignored local environment settings. For hosted environments, set `DATABASE_CA_CERT` to the complete PEM certificate, with actual line breaks or literal `\n` separators. This takes precedence over the optional `DATABASE_CA_CERT_FILE` used locally. Both application connections and migration commands use the same CA with certificate verification enabled. Migration commands create and clean up a temporary certificate file when inline content is supplied.
+Do not rotate the email encryption key while queued messages still depend on it. Environments sharing a queue must use the same payload encryption key.
 
-`pnpm test` runs disposable PostgreSQL and infrastructure tests. The opt-in `pnpm db:verify` command requires `DATABASE_TEST_MODE=dedicated-development`; it exercises real database persistence with uniquely scoped temporary records and cleans up those records.
+Next.js supports `.env.production.local` for local production builds. Hosted deployments use environment variables configured on the hosting platform. Standalone database and operational scripts load `.env.local` and `.env`; explicitly provide the target environment when operating against production.
 
-## Authentication setup
+</details>
 
-Configure `BETTER_AUTH_URL`, a random `BETTER_AUTH_SECRET` of at least 32 characters, and a separate random `RATE_LIMIT_SECRET` of at least 32 characters in the ignored local environment file. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, and a comma-separated `TURNSTILE_ALLOWED_HOSTNAMES`. Production requires an HTTPS auth URL and real Turnstile keys; public test keys are rejected at runtime. Development can use Cloudflare's visible, always-pass public test key pair.
+## Registration and privacy
 
-Run `pnpm admin:provision` from an interactive terminal to create the initial super administrator. The command prompts for account details and a hidden password, and never resets an existing account's credentials. Secure automation may provide JSON through stdin with `pnpm admin:provision --stdin`; keep credentials out of shell arguments and history.
+Submission requires an enabled site flag in `src/config/site.ts`, an open database event, a published privacy version and an unexpired event closing time, if set. The workspace’s event selector changes the viewed event; it does not create events or open registration.
 
-`pnpm auth:verify` requires `DATABASE_TEST_MODE=dedicated-development` and the public development test keys. It checks the real Cloudflare test service once, then uses controlled verification responses while exercising real Better Auth and PostgreSQL operations. Temporary identities, sessions, audit records, verification values, and uniquely scoped rate-limit buckets are cleaned up.
+- Email addresses are normalized and unique within an event. The same address can register for another edition.
+- Repeated submissions with the same request key and normalized payload return the existing reference.
+- Duplicate-email attempts direct candidates to the organisers for corrections.
+- Accuracy and privacy confirmations are required. Event updates are optional, checked by default for new forms, and can be unchecked.
+- Drafts stay in the current tab for up to 24 hours. Restoring a draft resets the mandatory confirmations. Challenge tokens are never stored in drafts.
+- Signed receipt cookies are HTTP-only, secure in production and expire after 15 minutes.
+- Candidate retention is **90 days after the event**. The organising team must carry out deletion and manage exports and provider backups; no automatic retention deletion is currently configured.
 
-Login and recovery submissions require Turnstile plus shared account/global limits and optional trusted-proxy IP limits. Administrator permissions are checked from the database on each protected request; disabled profiles lose access and their sessions are revoked. Password-reset requests queue encrypted email work and single-use links; successful resets revoke existing sessions. No permanent administrator is created automatically.
+## Email delivery
 
-## Candidate registration
+Registration data, consent and confirmation-email work are saved in one transaction. The request schedules an immediate delivery attempt after returning its response, so temporary email failures do not undo a saved registration.
 
-The four-step form uses shared validation, optional event updates, a separate recent-graduate status, academic catalog suggestions with typed fallbacks, grouped career selections, a required first preference, and optional GPA. Drafts stay in session storage for the current browser tab and expire after 24 hours; mandatory confirmations are reviewed again on restore. Challenge tokens are never saved in drafts.
+Vercel Hobby’s daily recovery cron calls the protected `/api/internal/email-jobs` endpoint. It recovers queued work; it is not required for the initial send. Daily recovery may delay retries during an outage.
 
-Configure a dedicated random `REGISTRATION_RECEIPT_SECRET` of at least 32 characters. Receipt cookies are signed, HTTP-only, scoped to the receipt route, secure in production, and expire after 15 minutes. Success pages show only the server-issued reference. Registration retries retain the same request key for the same normalized payload; accepted submissions atomically create their email queue work.
+| Message                   | Purpose                                       | Link lifetime |
+| ------------------------- | --------------------------------------------- | ------------- |
+| Registration confirmation | Registration reference and email verification | 48 hours      |
+| Candidate verification    | A fresh verification link                     | 48 hours      |
+| Organiser invitation      | Create an ordinary administrator account      | 48 hours      |
+| Password reset            | Recover an organiser account                  | 1 hour        |
 
-Production registration requires both the site launch flag and an open event with a non-draft privacy version. `REGISTRATION_DEV_PREVIEW=true` allows submission only outside production, subject to the selected database event's availability and notice. Use a disposable development event for automated registration tests.
+Links are single-use. Delivery status **Sent** means accepted by the email provider, not confirmed inbox delivery. Candidate verification is recorded separately.
 
-`pnpm registration:verify` requires `DATABASE_TEST_MODE=dedicated-development` and the public development Turnstile keys. It creates a unique temporary event, verifies the actual submission handler and receipt/retry/failure rules, and removes its records. No email is sent. Real production Turnstile hostname/action verification and published privacy wording are launch requirements.
+```sh
+pnpm email:preview  # Generate placeholder HTML and plaintext locally
+pnpm email:work     # Process a bounded batch of queued messages
+```
 
-For parallel local QA, `EXPOSITION_QA=true` selects a separate ignored `.next-qa` development cache; Vercel production builds use the standard `.next` output. Local production builds use an isolated `.next-production` output so a running development server can keep its cache. Temporary test editions must be created and removed in the dedicated development database rather than opening the public event.
+The queue uses encrypted payloads, leased work, bounded retries and stable provider idempotency keys. Preview deployments never drain it. Failed deliveries require an explicitly fresh request after terminal failure.
 
-## Email delivery and verification
+## Development commands
 
-Registration queues durable confirmation work in its transaction. Request handlers use Next.js `after()` to attempt delivery after returning the response; queued work survives request or provider failures. Vercel Hobby's daily recovery cron calls the bearer-protected `/api/internal/email-jobs` endpoint. Immediate sending does not require a paid scheduler. Failed/expired links can be requested again through the protected verification/recovery screens. Daily recovery cannot guarantee prompt retry during a long provider outage; use a more frequent external scheduler or a plan supporting frequent cron if required.
+| Command                             | Purpose                                                      |
+| ----------------------------------- | ------------------------------------------------------------ |
+| `pnpm check`                        | Formatting, lint and TypeScript checks                       |
+| `pnpm check:ci`                     | Code checks, Prisma validation, tests and production build   |
+| `pnpm test`                         | Automated validation, security and disposable database tests |
+| `pnpm build` / `pnpm start`         | Build and serve the production application                   |
+| `pnpm format` / `pnpm format:check` | Apply or verify formatting                                   |
+| `pnpm lint` / `pnpm lint:fix`       | Check or fix lint issues; warnings fail validation           |
+| `pnpm db:check`                     | Verify database connectivity without exposing credentials    |
+| `pnpm db:migrate`                   | Create and apply migrations during development               |
+| `pnpm assets:report`                | Report image, font and compiled asset sizes                  |
+| `pnpm audit:security`               | Check dependency advisories                                  |
 
-Configure the server-only `RESEND_API_KEY`, verified `EMAIL_FROM` (or `RESEND_FROM_EMAIL` plus `FROM_NAME`), `EMAIL_PAYLOAD_SECRET` (64 random hex characters), and `CRON_SECRET` (32+ random characters). Set `EMAIL_DELIVERY_ENABLED=true` only after sender/delivery verification. Preview deployments never drain the delivery queue. Non-production live sending is restricted to `EMAIL_TEST_RECIPIENT`. Keep private sender/recipient values only in ignored configuration.
+<details>
+<summary><strong>Integration verification</strong></summary>
 
-`pnpm email:preview` generates placeholder HTML under locally excluded preview output. Set optional `EMAIL_LOGO_URL` to the public PNG header logo, hosted by the application or a CDN. Email images use PNG across clients; keep the WhatsApp icon beside the logo in the same brand asset directory. `pnpm email:work` processes a bounded queue batch. Sent means accepted by the email provider; it does not assert inbox delivery or candidate verification. Queue payloads contain encrypted rendered messages for stable idempotent retries and are cleared on terminal outcomes. Verification/invitation token hashes are stored separately. The worker leases jobs with PostgreSQL locking, keeps stable provider idempotency keys, limits attempts, and stops ambiguous retries before the provider's 24-hour deduplication window expires. Failed jobs require an explicitly fresh request; secrets must not be rotated while pending encrypted payloads need them.
+The `db:verify`, `auth:verify`, `registration:verify`, `admin:verify`, `email:verify` and `http:verify` commands require `DATABASE_TEST_MODE=dedicated-development` and an appropriate disposable development database. Some also require the official Turnstile development keys. Do not run them against live candidate data.
 
-Candidate verification links use a URL fragment, are scrubbed into memory by the page, and require an explicit action rather than consuming on GET. Links expire after 48 hours. Password-reset links expire after one hour and invitations after 48 hours; acceptance creates only an ordinary admin. Public admin sign-up stays disabled. Super administrators can create and revoke invitations from the team-access workspace.
+These checks create scoped fixtures and clean them up. The HTTP verifier starts its own loopback server and disables email delivery. `pnpm turnstile:verify` checks the official test-key behaviours. `pnpm email:test` is a separate, explicit live-send command restricted to the configured test recipient outside production.
 
-Candidate retention is 90 days after the event, as approved for this project. The published Privacy Notice describes this and the configured service providers. The organising team must execute the deletion process and manage exports/provider backups; no automatic deletion is enabled before the event date and operations are finalized. Registration is enabled through the site flag and the selected event’s availability.
+Use `EXPOSITION_QA=true` for an isolated `.next-qa` development cache. Its optional Web Vitals output contains recognized metric names and numeric values only; development timings are not production performance scores.
 
-## Organiser workspace
+</details>
 
-The protected overview shows event-specific registration and verification counts, recent registrations and academic/career/referral breakdowns. Multi-select charts distinguish all selections from one first preference. The event selector does not open registration or change event settings.
+## Deployment
 
-The candidate directory combines server-side search, academic/career/verification filters and 25-record pagination. Detail views are read-only and expose contact, academic, career, consent and email-delivery information only to active authorised administrators. Candidate editing, deletion and employer sharing are outside this workflow.
+1. Import the project into Vercel using the **Next.js** framework preset and `pnpm build`.
+2. Configure production environment values, verified sender DNS, the canonical domain and real Turnstile keys with the production hostname allowed.
+3. Run reviewed migrations against the intended production database and confirm authorised organiser access.
+4. Verify registration, email verification, admin permissions, invitations, CSV export, community links and email recovery on the deployed site.
+5. Confirm backups, restoration, monitoring, event details and organiser ownership of retention and support.
 
-CSV downloads explicitly select matching candidates or the entire selected event. Exports use the same filters as the directory, UTF-8 with a BOM, quoted fields and spreadsheet-formula protection. Keyset batches run against a consistent database snapshot; requests are recorded before streaming so interrupted downloads remain auditable, and completion records add counts and a request reference without storing search values. Downloads are private, uncached and rate-limited. Large downloads are bounded by the worker request duration; interrupted downloads must be retried. Organisers must secure downloaded files and apply the approved retention period.
+Vercel builds use `.next`. Local production builds use `.next-production` so an active development server can retain its cache. The deployment includes a daily email recovery cron in [vercel.json](vercel.json).
 
-Only super administrators can view team access, invite organisers, revoke invitations or change account status. Invitations create ordinary administrators. Deactivation revokes sessions and pending invitations issued by that account; reactivation requires a fresh sign-in. Self-deactivation, removal of the last active super administrator and API role changes are rejected.
+### Search and sharing
 
-`pnpm admin:verify` requires `DATABASE_TEST_MODE=dedicated-development` and the public development Turnstile keys. It creates scoped temporary identities and event records, verifies service/API permissions, combined filters, statistics, pagination, multi-batch CSV exports, auditing and account lifecycle rules, then removes its fixtures. It blocks external delivery calls and sends no emails.
+The canonical origin is [careerfair.exposition.lk](https://careerfair.exposition.lk). Public pages include canonical URLs, Open Graph and Twitter metadata, a branded 1200×630 share image, a favicon and device icons.
 
-## Quality and security verification
+- `/sitemap.xml` lists the homepage and Privacy Notice.
+- `/robots.txt` provides crawl guidance; it does not replace access control.
+- Registration, receipt, verification and organiser pages retain `noindex` protection.
+- Development and Vercel preview environments disable indexing and publish an empty sitemap.
+- Search Console ownership verification and sitemap submission require the organiser’s account access.
+- Event rich-result markup awaits a confirmed date and venue.
 
-`pnpm check:ci` checks formatting, lint, types, schema, automated tests and production compilation. `pnpm audit:security` checks current registry advisories at high severity or above. The targeted Effect patch override for Prisma configuration tooling addresses GHSA-7589-6fvf-x4pw; retain it until the parent dependency includes a patched version.
+## Project structure
 
-`pnpm turnstile:verify` calls Cloudflare using only its official public test keys to verify success, failure and spent-token rejection. Production still rejects dummy keys and requires separate staging validation of real hostname/action checks.
+```text
+src/
+  app/            Public pages, organiser routes, APIs and metadata
+  components/     Shared UI, registration, workspace and email-verification screens
+  config/         Event identity, privacy, security headers and SEO
+  server/         Authentication, persistence, exports, email and abuse controls
+  shared/         Validation schemas, normalization and form contracts
+  assets/         Optimized previous-fair photographs
+prisma/           Database schema, versioned migrations and seed catalogs
+public/           Brand artwork, email images and social assets
+scripts/          Provisioning, verification and operational commands
+tests/            Automated regression coverage
+```
 
-`pnpm http:verify` requires the dedicated-development database opt-in. It starts an owned loopback QA server with an isolated event, temporary accounts, public test challenges and email sending disabled, then verifies actual route responses, registration/replay/receipt, verification, both roles, exports, revocation, headers and an optimized image response. It closes its server and deletes scoped fixtures afterward. Runtime and asset measurements are diagnostic; they do not measure keyboard access, responsive layout or browser Web Vitals. The QA cache uses its own ignored output directory. In development with `EXPOSITION_QA=true`, the browser logs Web Vitals names and numeric values only. This diagnostic hook is absent from production rendering and does not collect URLs, identifiers or performance entries; development samples are not production performance scores.
+## Security model
 
-`pnpm assets:report` measures source photos and all generated production JS/CSS/font files after a build. Combined chunk totals are not per-route transfer sizes. Real browser tests are still required for layout shifts, animation cost, mobile/tablet layouts, reduced motion and accessibility.
+Validation runs on the server as well as in the browser. The application combines bounded JSON requests, strict schemas, database integrity constraints, parameterized queries, role-based access, Turnstile and shared rate limits. Administrator permissions are checked server-side; disabling an account revokes its sessions.
 
-Response headers restrict resource origins, embedding, object content, form destinations, content sniffing and unused browser permissions. API and private workflow routes receive no-referrer, noindex and private/no-store headers. HTTPS production also enables HSTS. The CSP explicitly permits Cloudflare challenge scripts/frames. It retains inline bootstrap scripts/styles for Cache Components and Motion; it is a baseline policy rather than a nonce-based strict CSP. Production does not permit eval. A nonce strategy would require revisiting partial prerendering, so validate browser compatibility on staging before launch.
+Candidate pages and APIs use private caching controls. CSV exports neutralize spreadsheet formulas and are audited. Email HTML escapes user-controlled text; account links are protected in storage.
 
-## Search and social previews
+The Content Security Policy accommodates Next.js Cache Components, Motion and Turnstile. It allows inline scripts and styles, while production blocks eval. This is a baseline policy; browser, accessibility, production-performance and live-integration checks remain part of release acceptance.
 
-Public metadata uses `https://careerfair.exposition.lk` as the canonical origin, with route-specific canonical URLs, Open Graph/Twitter previews, branded icons and a shared 1200×630 PNG. The sitemap contains the homepage and Privacy Notice. Registration, receipts, verification and organiser routes retain noindex rules. Development and Vercel preview environments disable indexing and publish an empty sitemap. Robots directives guide crawlers and do not replace authentication.
+---
 
-After deployment, verify the public social image, icons, `robots.txt` and `sitemap.xml`, then submit the sitemap in the domain’s Search Console account. Search ownership verification requires an organiser-provided token. Event rich-result markup is deferred until the event date and venue are confirmed; no dates, offers or employer participation are invented.
+<div align="center">
+
+**Exposition Career Fair · Issue 22**<br />
+Organised by the Industrial Management Science Students’ Association, University of Kelaniya.<br />
+In collaboration with IEEE Sri Lanka.
+
+Developed by [Sasivarnasarma](https://github.com/Sasivarnasarma).
+
+</div>
