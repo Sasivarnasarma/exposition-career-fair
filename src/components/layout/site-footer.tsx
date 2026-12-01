@@ -49,7 +49,7 @@ export function SiteFooter() {
                 width={350}
                 height={77}
                 alt="Exposition Issue 22"
-                className="h-auto w-60 sm:w-80"
+                className="h-auto w-60 max-w-full sm:w-80"
               />
             </Link>
             <p className="mt-5 max-w-md text-sm leading-7 sm:text-base">
@@ -99,7 +99,7 @@ export function SiteFooter() {
         </div>
         <nav
           aria-label="Footer navigation"
-          className="grid grid-cols-2 gap-x-6 border-y border-border py-3 text-sm md:flex md:flex-wrap md:items-center md:justify-between md:gap-x-8"
+          className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-x-5 gap-y-2 border-y border-border py-3 text-sm md:flex md:flex-wrap md:items-center md:justify-between md:gap-x-8"
         >
           <Link
             href="/"

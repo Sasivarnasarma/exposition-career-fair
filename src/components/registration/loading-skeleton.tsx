@@ -18,9 +18,9 @@ export function RegistrationFieldsSkeleton() {
             </div>
           ))}
         </div>
-        <div className="mt-9 flex justify-between gap-4 border-t border-border pt-6">
-          <div className="h-11 w-20 rounded-xl bg-secondary" />
-          <div className="h-11 w-32 rounded-xl bg-secondary" />
+        <div className="mt-9 flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-between">
+          <div className="h-12 w-full rounded-xl bg-secondary sm:w-20" />
+          <div className="h-12 w-full rounded-xl bg-secondary sm:w-32" />
         </div>
       </div>
     </div>

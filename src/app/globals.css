@@ -87,10 +87,13 @@
 }
 
 @utility site-container {
-  width: min(100% - 2rem, 80rem);
+  width: min(100% - 2.5rem, 80rem);
   margin-inline: auto;
   @media (width >= 40rem) {
     width: min(100% - 4rem, 80rem);
+  }
+  @media (orientation: landscape) and (width < 64rem) {
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
 }
 

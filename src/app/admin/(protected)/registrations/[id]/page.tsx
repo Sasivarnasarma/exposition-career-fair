@@ -65,9 +65,9 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-3xl border border-border bg-card p-6 sm:p-7">
+    <section className="min-w-0 rounded-3xl border border-border bg-card p-5 sm:p-7">
       <h2 className="mb-6 flex items-center gap-3 text-base font-semibold">
-        <span className="text-primary">{icon}</span>
+        <span className="shrink-0 text-primary">{icon}</span>
         {title}
       </h2>
       {children}
@@ -151,7 +151,7 @@ async function Registration({ params }: { params: Promise<{ id: string }> }) {
           Read-only candidate record
         </span>
       </div>
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
           <Section
             title="Contact information"
@@ -273,8 +273,8 @@ async function Registration({ params }: { params: Promise<{ id: string }> }) {
             )}
           </Section>
         </div>
-        <aside className="space-y-6">
-          <section className="rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/[0.06] to-card p-6">
+        <aside className="min-w-0 space-y-6">
+          <section className="min-w-0 rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/[0.06] to-card p-5 sm:p-6">
             <BadgeCheck aria-hidden className="size-7 text-primary" />
             <h2 className="mt-4 text-lg font-semibold">
               Registration accepted
@@ -285,7 +285,7 @@ async function Registration({ params }: { params: Promise<{ id: string }> }) {
             </p>
             <dl className="mt-6 space-y-5">
               <Value label="Reference">
-                <span className="font-mono text-primary">
+                <span className="font-mono break-all text-primary">
                   {candidate.reference}
                 </span>
               </Value>
@@ -314,7 +314,7 @@ async function Registration({ params }: { params: Promise<{ id: string }> }) {
               )}
             </dl>
           </section>
-          <section className="rounded-3xl border border-border bg-card p-6">
+          <section className="min-w-0 rounded-3xl border border-border bg-card p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-sm font-semibold">
               <Mail aria-hidden className="size-4 text-primary" />
               Email activity

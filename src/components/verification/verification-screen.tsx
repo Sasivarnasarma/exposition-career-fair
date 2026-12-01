@@ -327,6 +327,7 @@ export function VerificationScreen() {
               <Button
                 type="submit"
                 variant="outline"
+                className="w-full sm:w-auto"
                 disabled={!!busy || !challengeToken}
                 aria-busy={busy === "resend"}
               >
@@ -355,7 +356,7 @@ export function VerificationScreen() {
             </form>
           </section>
         )}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-sm">
+        <div className="mt-8 flex flex-col items-start gap-2 border-t border-border pt-5 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
           <Link
             href="/"
             className="inline-flex min-h-11 items-center gap-2 rounded-lg text-primary hover:underline hover:underline-offset-4"

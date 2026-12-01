@@ -198,7 +198,7 @@ export function AcceptInvitation() {
           </Button>
         </form>
       )}
-      <div className="mt-6 flex flex-wrap gap-4">
+      <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
         <Button asChild variant={success ? "default" : "outline"}>
           <Link href="/admin/login">Back to sign in</Link>
         </Button>

@@ -52,7 +52,7 @@ export function PrivacyNoticeTrigger({
           <div className="min-h-0 overflow-y-auto overscroll-contain px-5 pb-6 sm:px-8">
             <PrivacyNoticeContent />
           </div>
-          <div className="flex shrink-0 justify-end border-t border-border px-5 py-3 sm:px-8">
+          <div className="flex shrink-0 justify-end border-t border-border px-5 py-3 sm:px-8 max-sm:[&_button]:w-full">
             <Dialog.Close asChild>
               <Button variant="outline">Back to the page</Button>
             </Dialog.Close>

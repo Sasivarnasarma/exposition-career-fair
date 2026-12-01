@@ -175,22 +175,20 @@ export function AdminManagement({ data }: { data: AdminManagementData }) {
       </div>
       <section
         aria-labelledby="invite-heading"
-        className="rounded-2xl border border-border bg-card p-6 sm:p-8"
+        className="rounded-2xl border border-border bg-card p-5 sm:p-8"
       >
-        <div className="flex items-start gap-4">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3">
           <span className="rounded-2xl border border-primary/20 bg-primary/10 p-3 text-primary">
             <MailPlus className="size-5" aria-hidden />
           </span>
-          <div className="min-w-0 flex-1">
-            <h2 id="invite-heading" className="text-xl font-semibold">
-              Invite an organiser
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Send a secure invitation to set up their account. They can view
-              candidates and export registrations; account management stays with
-              super administrators.
-            </p>
-          </div>
+          <h2 id="invite-heading" className="min-w-0 text-xl font-semibold">
+            Invite an organiser
+          </h2>
+          <p className="col-span-2 text-sm leading-6 text-muted-foreground sm:col-span-1 sm:col-start-2">
+            Send a secure invitation to set up their account. They can view
+            candidates and export registrations; account management stays with
+            super administrators.
+          </p>
         </div>
         <form
           className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end"

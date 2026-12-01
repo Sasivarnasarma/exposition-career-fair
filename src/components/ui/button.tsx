@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonStyles = cva(
-  "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-[background,color,box-shadow,transform] duration-200 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex min-h-11 max-w-full shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-center text-sm leading-6 font-semibold transition-[background,color,box-shadow,transform] duration-200 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {

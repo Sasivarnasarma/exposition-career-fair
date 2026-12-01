@@ -94,7 +94,7 @@ export function DashboardBreakdowns({
         <div
           role="group"
           aria-label="Breakdown view"
-          className="flex max-w-full gap-1 overflow-x-auto rounded-xl border border-border bg-card p-1"
+          className="grid w-full max-w-full grid-cols-3 gap-1 rounded-xl border border-border bg-card p-1 sm:flex sm:w-auto"
         >
           {views.map((item) => (
             <button
@@ -103,7 +103,7 @@ export function DashboardBreakdowns({
               aria-pressed={view === item.id}
               onClick={() => setView(item.id)}
               className={cn(
-                "min-h-11 shrink-0 rounded-full px-4 text-xs font-medium transition-colors",
+                "min-h-11 min-w-0 rounded-lg px-2 py-2 text-center text-xs leading-5 font-medium transition-colors sm:shrink-0 sm:rounded-full sm:px-4",
                 view === item.id
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground",

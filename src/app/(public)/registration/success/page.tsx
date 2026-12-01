@@ -27,7 +27,7 @@ async function Receipt() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="site-container flex flex-1 items-center justify-center py-16"
+      className="site-container flex flex-1 items-center justify-center py-10 sm:py-16"
     >
       <Card className="w-full max-w-2xl">
         {receipt ? (

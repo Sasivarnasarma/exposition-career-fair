@@ -38,7 +38,11 @@ export function SiteHeader() {
         {compact ? (
           <Link
             href={routes.home}
-            className={buttonVariants({ variant: "ghost", size: "sm" })}
+            className={buttonVariants({
+              variant: "ghost",
+              size: "sm",
+              className: "max-[380px]:px-2 max-[380px]:text-xs",
+            })}
           >
             <ArrowLeft aria-hidden="true" />
             Career Fair

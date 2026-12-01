@@ -41,15 +41,18 @@ export default function Home() {
         aria-labelledby="hero-title"
         className="site-container pt-10 pb-14 sm:pt-16 lg:pt-20 lg:pb-20"
       >
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14 xl:gap-20">
+        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-12 xl:gap-16">
           <div className="min-w-0">
             <p className="hero-enter mb-6 flex items-center gap-3 text-sm text-primary">
-              <span aria-hidden className="h-px w-8 bg-primary/60" />
+              <span
+                aria-hidden
+                className="h-px w-6 shrink-0 bg-primary/60 sm:w-8"
+              />
               Exposition Career Fair {site.year}
             </p>
             <h1
               id="hero-title"
-              className="hero-enter hero-enter-1 max-w-[13ch] font-display text-[clamp(2.75rem,5.2vw,5.1rem)] leading-[1.06]"
+              className="hero-enter hero-enter-1 max-w-[15ch] font-display text-[clamp(2.5rem,7.5vw,4.5rem)] leading-[1.08] lg:max-w-[14ch] lg:text-[clamp(3rem,4.8vw,4.75rem)]"
             >
               Your next chapter starts with a conversation.
             </h1>
@@ -60,7 +63,7 @@ export default function Home() {
             <p className="hero-enter hero-enter-2 mt-3 text-sm leading-7 text-muted-foreground">
               For undergraduates and recent graduates.
             </p>
-            <div className="hero-enter hero-enter-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="hero-enter hero-enter-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 max-sm:[&>a:first-child]:w-full">
               <RegistrationLink />
               <a
                 href="#fair-gallery"
@@ -75,17 +78,17 @@ export default function Home() {
           <EventGallery>
             <div
               id="fair-gallery"
-              className="hero-enter hero-enter-2 relative min-w-0 scroll-mt-8 pb-14 pl-4 sm:pb-16 sm:pl-8"
+              className="hero-enter hero-enter-2 relative min-w-0 scroll-mt-8 sm:pl-6"
             >
               <figure className="group relative overflow-hidden rounded-[1.5rem] border border-border bg-card">
-                <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[1.1/1] lg:aspect-[4/5]">
+                <div className="relative aspect-[1/1.1] overflow-hidden sm:aspect-[1.1/1] lg:aspect-[1/1.08]">
                   <EventSlideshow />
                   <div
                     aria-hidden
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/5"
                   />
                 </div>
-                <figcaption className="pointer-events-none absolute right-5 bottom-8 left-[43%] text-white sm:right-7 sm:bottom-10">
+                <figcaption className="pointer-events-none absolute right-5 bottom-16 left-5 text-white sm:right-7 sm:bottom-10 sm:left-[43%]">
                   <p className="mb-2 text-xs text-white/85">
                     From the previous fair
                   </p>
@@ -94,12 +97,14 @@ export default function Home() {
                   </p>
                 </figcaption>
               </figure>
-              <div className="absolute bottom-0 left-0 w-[42%]">
-                <NextPhotoPreview />
+              <div className="mt-5 flex items-start gap-5">
+                <div className="relative z-10 -mt-14 -ml-1 w-[38%] shrink-0 sm:-ml-6 sm:w-[42%]">
+                  <NextPhotoPreview />
+                </div>
+                <p className="min-w-0 flex-1 text-xs leading-5 text-muted-foreground">
+                  A look back at the people and possibilities.
+                </p>
               </div>
-              <p className="mt-4 ml-auto max-w-[50%] text-right text-xs leading-5 text-muted-foreground">
-                A look back at the people and possibilities.
-              </p>
             </div>
           </EventGallery>
         </div>
@@ -232,7 +237,7 @@ export default function Home() {
               are looking for.
             </p>
           </div>
-          <div className="flex flex-col items-start gap-3">
+          <div className="flex flex-col items-start gap-3 max-sm:[&>a:first-child]:w-full">
             <RegistrationLink />
             <a
               href={site.mainWebsite}
@@ -251,15 +256,17 @@ export default function Home() {
 function Partnerships({ className }: { className: string }) {
   return (
     <div
-      className={`mt-10 grid-cols-2 gap-4 border-t border-border pt-6 ${className}`}
+      className={`mt-10 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-5 border-t border-border pt-6 ${className}`}
     >
       <div>
         <p className="text-xs text-muted-foreground">In collaboration with</p>
-        <p className="mt-1 text-sm font-medium">{site.collaborator}</p>
+        <p className="mt-2 text-sm leading-6 font-medium">
+          {site.collaborator}
+        </p>
       </div>
       <div>
         <p className="text-xs text-muted-foreground">Organised by IMSSA</p>
-        <p className="mt-1 text-sm font-medium">{site.university}</p>
+        <p className="mt-2 text-sm leading-6 font-medium">{site.university}</p>
       </div>
     </div>
   );

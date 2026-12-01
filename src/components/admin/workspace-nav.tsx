@@ -29,7 +29,7 @@ export function WorkspaceNav({ superAdmin }: { superAdmin: boolean }) {
             prefetch={false}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group relative flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-lg border px-2 py-3 text-xs font-medium transition-colors lg:min-h-12 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:text-sm",
+              "group relative flex min-h-16 min-w-0 flex-col items-center justify-start gap-2 rounded-lg border px-2 py-3 text-center text-xs leading-5 font-medium transition-colors lg:min-h-12 lg:flex-row lg:items-center lg:justify-start lg:gap-3 lg:px-4 lg:text-left lg:text-sm",
               active
                 ? "border-primary/20 bg-primary/10 text-primary lg:before:absolute lg:before:inset-y-3 lg:before:left-0 lg:before:w-0.5 lg:before:rounded-full lg:before:bg-primary"
                 : "border-transparent text-muted-foreground hover:bg-secondary hover:text-foreground",

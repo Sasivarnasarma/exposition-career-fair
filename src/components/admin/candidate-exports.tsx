@@ -153,7 +153,7 @@ export function CandidateExports({
               <p className="mt-4 rounded-xl border border-border bg-background p-4 text-xs leading-6 text-muted-foreground">
                 Store the file securely and follow the event retention policy.
               </p>
-              <div className="mt-6 flex flex-wrap justify-end gap-3">
+              <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:justify-end">
                 <Dialog.Close asChild>
                   <Button ref={cancel} variant="outline">
                     Cancel

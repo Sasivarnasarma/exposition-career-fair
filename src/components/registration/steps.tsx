@@ -263,11 +263,11 @@ export function PreferencesStep({ options }: { options: RegistrationOptions }) {
                       ) : (
                         <label
                           key={position.id}
-                          className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 text-sm transition-colors ${selected.includes(position.id) ? "border-primary/40 bg-primary/10" : "border-transparent hover:bg-secondary"}`}
+                          className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border px-3 py-3 text-sm leading-6 transition-colors ${selected.includes(position.id) ? "border-primary/40 bg-primary/10" : "border-transparent hover:bg-secondary"}`}
                         >
                           <input
                             type="checkbox"
-                            className="size-4 shrink-0 accent-primary"
+                            className="mt-1 size-4 shrink-0 accent-primary"
                             checked={selected.includes(position.id)}
                             onChange={() => togglePosition(position.id)}
                           />
@@ -307,11 +307,11 @@ export function PreferencesStep({ options }: { options: RegistrationOptions }) {
           {options.opportunities.map((option) => (
             <label
               key={option.id}
-              className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm ${opportunities.includes(option.id) ? "border-primary/40 bg-primary/10" : "border-border hover:bg-secondary"}`}
+              className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm leading-6 ${opportunities.includes(option.id) ? "border-primary/40 bg-primary/10" : "border-border hover:bg-secondary"}`}
             >
               <input
                 type="checkbox"
-                className="size-4 shrink-0 accent-primary"
+                className="mt-1 size-4 shrink-0 accent-primary"
                 checked={opportunities.includes(option.id)}
                 onChange={() =>
                   setValue(

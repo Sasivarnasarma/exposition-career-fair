@@ -428,7 +428,7 @@ export function RegistrationForm({
                     disabled={index >= step || busy || !!recovery || !ready}
                     aria-current={index === step ? "step" : undefined}
                     aria-label={`Step ${index + 1}: ${label}${index < step ? ", complete" : ""}`}
-                    className="flex w-full flex-col items-center gap-2 rounded-xl py-2 text-center disabled:cursor-default lg:flex-row lg:gap-4 lg:text-left"
+                    className="flex h-full w-full flex-col items-center gap-2 rounded-xl py-2 text-center disabled:cursor-default lg:flex-row lg:gap-4 lg:text-left"
                   >
                     <span
                       className={`flex size-10 shrink-0 items-center justify-center rounded-full border text-sm font-semibold transition-colors ${index === step ? "border-primary bg-primary text-primary-foreground shadow-[0_0_24px_#b8894f30]" : index < step ? "border-primary/40 bg-primary/10 text-primary" : "border-border text-muted-foreground"}`}
@@ -440,9 +440,12 @@ export function RegistrationForm({
                       )}
                     </span>
                     <span
-                      className={`text-xs leading-5 lg:text-sm ${index === step ? "font-semibold text-foreground" : "text-muted-foreground"}`}
+                      className={`min-w-0 text-xs leading-5 lg:text-sm ${index === step ? "font-semibold text-foreground" : "text-muted-foreground"}`}
                     >
-                      {label}
+                      <span className="sm:hidden">
+                        {["Personal", "Academic", "Careers", "Review"][index]}
+                      </span>
+                      <span className="hidden sm:inline">{label}</span>
                     </span>
                   </button>
                 </li>

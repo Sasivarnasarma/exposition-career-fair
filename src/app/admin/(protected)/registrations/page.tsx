@@ -221,10 +221,13 @@ async function Candidates({
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium text-primary">
             <SlidersHorizontal aria-hidden className="size-4" />
             Refine candidates
-            <span className="ml-auto text-xs text-muted-foreground">
+            <span className="ml-auto hidden text-xs text-muted-foreground sm:inline">
               Combine filters
             </span>
-            <ArrowDownUp aria-hidden className="size-3.5" />
+            <ArrowDownUp
+              aria-hidden
+              className="ml-auto size-3.5 shrink-0 sm:ml-0"
+            />
           </summary>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <Field

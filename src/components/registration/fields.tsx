@@ -36,7 +36,7 @@ export function Field({
   const { register } = useFormContext<RegistrationDraft>();
   const message = useFieldMessage(name);
   return (
-    <div className="grid min-w-0 gap-3">
+    <div className="grid min-w-0 content-start gap-3">
       <label
         htmlFor={`field-${name}`}
         className="block text-sm leading-6 font-medium"
@@ -89,7 +89,7 @@ export function SelectField({
   const { register } = useFormContext<RegistrationDraft>();
   const message = useFieldMessage(name);
   return (
-    <div className="grid min-w-0 gap-3">
+    <div className="grid min-w-0 content-start gap-3">
       <label
         htmlFor={`field-${name}`}
         className="block text-sm leading-6 font-medium"
@@ -150,7 +150,7 @@ export function AcademicField({
     onParentChange?.();
   }
   return (
-    <div className="grid min-w-0 gap-3">
+    <div className="grid min-w-0 content-start gap-3">
       <label
         htmlFor={`field-${name}`}
         className="block text-sm leading-6 font-medium"
