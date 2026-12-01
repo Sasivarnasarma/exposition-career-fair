@@ -1,15 +1,10 @@
 import { site } from "@/config/site";
 import Image from "next/image";
-import Link from "next/link";
-import { routes } from "@/config/routes";
+import { BrandLink } from "./brand-link";
 
 export function Brand() {
   return (
-    <Link
-      href={routes.home}
-      aria-label="Exposition Career Fair home"
-      className="inline-flex shrink-0 flex-col gap-1 rounded-lg"
-    >
+    <BrandLink>
       <Image
         src="/images/brand/exposition-issue-22.svg"
         width={178}
@@ -24,6 +19,6 @@ export function Brand() {
       >
         Career Fair {site.year}
       </span>
-    </Link>
+    </BrandLink>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { site } from "@/config/site";
 import { PrivacyNoticeTrigger } from "@/components/privacy/notice-dialog";
+import { CuriousFooter } from "./curious-footer";
 
 const socials = [
   {
@@ -137,7 +138,10 @@ export function SiteFooter() {
           </a>
         </nav>
         <div className="flex flex-col justify-between gap-4 pt-5 text-xs leading-6 sm:flex-row sm:items-center">
-          <p>© Exposition. All rights reserved.</p>
+          <div className="flex items-center gap-1">
+            <p>© Exposition. All rights reserved.</p>
+            <CuriousFooter />
+          </div>
           <div className="flex items-center justify-between gap-4 sm:justify-end">
             <p>Faculty of Science, University of Kelaniya</p>
             <a

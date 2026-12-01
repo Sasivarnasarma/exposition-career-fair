@@ -1,4 +1,5 @@
 "use client";
+import { queueRegistrationCelebration } from "./celebration";
 import { saveDraft } from "./draft-storage";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -371,6 +372,7 @@ export function RegistrationForm({
       } catch {
         /* Receipt remains available even if storage is restricted. */
       }
+      queueRegistrationCelebration();
       router.replace("/registration/success");
       router.refresh();
     } catch {

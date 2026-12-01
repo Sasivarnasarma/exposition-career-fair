@@ -10,6 +10,7 @@ import { registrationSettings } from "@/server/registrations/config";
 import { site } from "@/config/site";
 import { Card } from "@/components/ui/card";
 import { CopyButton } from "@/components/ui/copy-button";
+import { RegistrationCelebration } from "@/components/registration/celebration";
 import { StatusPageSkeleton } from "@/components/ui/form-skeleton";
 import { buttonVariants } from "@/components/ui/button";
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ async function Receipt() {
       <Card className="w-full max-w-2xl">
         {receipt ? (
           <>
+            <RegistrationCelebration />
             <span className="mb-7 icon-well">
               <CheckCircle2 aria-hidden className="size-7" />
             </span>

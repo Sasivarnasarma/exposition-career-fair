@@ -7,6 +7,7 @@ import {
 } from "@/config/seo";
 import { DM_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/providers/motion-provider";
+import { ConsoleGreeting } from "@/components/providers/console-greeting";
 import { QaWebVitals } from "@/components/providers/qa-web-vitals";
 import "./globals.css";
 
@@ -79,6 +80,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>{children}</MotionProvider>
+        <ConsoleGreeting />
         {process.env.NODE_ENV === "development" &&
           process.env.EXPOSITION_QA === "true" && <QaWebVitals />}
       </body>

@@ -5,6 +5,7 @@ import { Brand } from "@/components/layout/brand";
 import { buttonVariants } from "@/components/ui/button";
 import { routes } from "@/config/routes";
 import { site } from "@/config/site";
+import { NotFoundRescue } from "@/components/ui/not-found-rescue";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -36,12 +37,7 @@ export default function NotFound() {
           className="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16"
         >
           <div className="hero-enter min-w-0">
-            <div
-              aria-hidden="true"
-              className="gold-text text-center font-display text-[clamp(8rem,24vw,20rem)] leading-none tracking-[-0.07em]"
-            >
-              404
-            </div>
+            <NotFoundRescue />
             <p className="mt-7 text-center text-xs leading-6 text-muted-foreground">
               A small detour. The fair is still this way.
             </p>

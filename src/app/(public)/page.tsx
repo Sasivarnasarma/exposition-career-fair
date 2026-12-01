@@ -21,6 +21,7 @@ import {
 import { RegistrationLink } from "@/components/landing/registration-link";
 import { Reveal } from "@/components/landing/reveal";
 import { site } from "@/config/site";
+import { KeyboardSurprise } from "@/components/landing/keyboard-surprise";
 
 export const metadata: Metadata = publicPageMetadata(
   "/",
@@ -31,6 +32,7 @@ export const metadata: Metadata = publicPageMetadata(
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1}>
+      <KeyboardSurprise />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
