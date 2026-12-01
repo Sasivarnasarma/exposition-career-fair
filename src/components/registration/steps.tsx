@@ -230,10 +230,12 @@ export function PreferencesStep({ options }: { options: RegistrationOptions }) {
                     aria-controls={`category-${category.id}`}
                     className="flex min-h-14 w-full items-center justify-between gap-4 bg-secondary/40 px-4 py-3 text-left text-sm font-medium"
                   >
-                    <span>
-                      {category.label}
+                    <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
+                      <span className="min-w-0 leading-6">
+                        {category.label}
+                      </span>
                       {count > 0 && (
-                        <span className="ml-3 rounded-full bg-primary/15 px-2 py-1 text-xs text-primary">
+                        <span className="inline-flex shrink-0 items-center rounded-full bg-primary/15 px-2 py-1 text-xs leading-5 whitespace-nowrap text-primary">
                           {count} selected
                         </span>
                       )}
