@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...publicPageMetadata(
     "/register",
     `Register | ${site.name} ${site.year}`,
-    "Register your contact details, academic background and career preferences for Exposition Career Fair. Candidates do not need an account.",
+    "Register for industry interviews at Industrial Week 2027. Add your contact details, academic background and career preferences. Candidates do not need an account.",
   ),
   robots: { index: false, follow: false },
 };
@@ -70,14 +70,14 @@ function Status({
       className="site-container flex flex-1 items-center justify-center py-20"
     >
       <Card className="max-w-2xl">
-        <p className="eyebrow">Exposition Career Fair</p>
+        <p className="eyebrow">Exposition Industrial Week</p>
         <h1 className="mt-4 font-display text-4xl leading-tight">{title}</h1>
         <p className="mt-4 leading-8 text-muted-foreground">{description}</p>
         <Link
           href="/"
           className={buttonVariants({ variant: "outline", className: "mt-8" })}
         >
-          Back to the Career Fair
+          Back to Industrial Week
         </Link>
       </Card>
     </main>

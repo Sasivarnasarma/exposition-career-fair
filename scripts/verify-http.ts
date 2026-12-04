@@ -119,7 +119,7 @@ async function main() {
     const home = await request("/");
     assert.equal(home.status, 200);
     const homeHtml = await home.text();
-    assert.ok(homeHtml.includes("Exposition Career Fair"));
+    assert.ok(homeHtml.includes("Exposition Industrial Week"));
     assert.ok(
       home.headers
         .get("content-security-policy")

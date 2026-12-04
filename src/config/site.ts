@@ -15,7 +15,7 @@ type SiteConfig = {
 };
 
 export const site: SiteConfig = {
-  name: "Exposition Career Fair",
+  name: "Industrial Week",
   edition: "Issue 22",
   year: 2027,
   mainWebsite: "https://exposition.lk",

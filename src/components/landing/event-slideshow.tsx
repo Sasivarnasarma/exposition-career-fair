@@ -138,7 +138,7 @@ export function EventGallery({ children }: { children: React.ReactNode }) {
             }}
           >
             <Dialog.Title className="sr-only">
-              Previous Career Fair photo viewer
+              Previous Exposition event photo viewer
             </Dialog.Title>
             <Dialog.Description className="sr-only">
               Use the arrow buttons or left and right arrow keys to browse.
@@ -146,7 +146,7 @@ export function EventGallery({ children }: { children: React.ReactNode }) {
             </Dialog.Description>
             <div className="flex shrink-0 items-center justify-between gap-4 px-4 pt-4 sm:px-8">
               <p className="text-xs text-white/70">
-                Previous Career Fair ·{" "}
+                Previous Exposition event ·{" "}
                 <span className="tabular-nums">
                   {index + 1} / {slides.length}
                 </span>
@@ -281,7 +281,7 @@ export function EventSlideshow() {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Previous Career Fair photographs"
+      aria-label="Previous Exposition event photographs"
       className="absolute inset-0"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

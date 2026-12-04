@@ -25,26 +25,26 @@ type Copy = {
 };
 const copy: Record<EmailKind, Copy> = {
   REGISTRATION_CONFIRMATION: {
-    subject: "Your Exposition Career Fair pre-registration",
+    subject: "Your Industrial Week 2027 interview registration",
     eyebrow: "Registration confirmed",
     heading: "You are pre-registered.",
     introduction:
-      "Your Career Fair information has been saved. Please verify your email address so the organising team can confirm that it belongs to you.",
+      "Your registration for the industry interview programme at Industrial Week 2027 has been saved. Please verify your email address so the organising team can confirm that it belongs to you.",
     action: "Verify my email",
     explanation:
-      "Pre-registration and email verification are separate steps. Every registered participant can take part in an interview at the Career Fair. Employment is not guaranteed.",
+      "Pre-registration and email verification are separate steps. Every registered participant can take part in an interview at Industrial Week. Employment is not guaranteed.",
     ignore:
       "If you did not pre-register, do not use this link. You can ignore this message.",
   },
   CANDIDATE_VERIFICATION: {
-    subject: "Verify your Exposition Career Fair email",
+    subject: "Verify your Industrial Week 2027 registration email",
     eyebrow: "Email verification",
     heading: "One more step.",
     introduction:
-      "Use the link below to verify the email address on your Career Fair pre-registration. Your saved registration remains separate from its email-verification status.",
+      "Use the link below to verify the email address on your Industrial Week pre-registration. Your saved registration remains separate from its email-verification status.",
     action: "Verify my email",
     explanation:
-      "Email verification confirms ownership of this address. Every registered participant can take part in an interview at the Career Fair. Employment is not guaranteed.",
+      "Email verification confirms ownership of this address. Every registered participant can take part in an interview at Industrial Week. Employment is not guaranteed.",
     ignore:
       "If you did not request this email, do not use this link. You can ignore this message.",
   },
@@ -53,7 +53,7 @@ const copy: Record<EmailKind, Copy> = {
     eyebrow: "Organiser access",
     heading: "You are invited.",
     introduction:
-      "You have been invited to join the Exposition Career Fair organising workspace. Use your personal invitation link to complete account setup.",
+      "You have been invited to join the Exposition Industrial Week organising workspace. Use your personal invitation link to complete account setup.",
     action: "Accept invitation",
     explanation:
       "This invitation is intended only for its recipient. The link expires and can be used once. Keep it private.",
@@ -164,7 +164,7 @@ export function renderEmail(input: EmailTemplateInput): {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td class="email-stack" valign="middle" style="vertical-align:middle;">
 <a href="${escapeHtml(mainWebsite)}" style="display:inline-block;color:#e8c896;text-decoration:none;"><img class="email-logo" src="${escapeHtml(logoUrl)}" width="284" height="62" alt="Exposition Issue 22" style="display:block;width:284px;max-width:100%;height:auto;border:0;color:#e8c896;font-size:26px;"></a><p style="margin:9px 0 0;color:#bcb1a0;font-size:9px;font-weight:400;letter-spacing:2px;line-height:1.8;">CONNECTING TALENT &amp; OPPORTUNITY</p>
 </td><td class="email-stack email-badge-cell" align="right" valign="middle" style="padding-left:16px;text-align:right;vertical-align:middle;">
-<table class="email-event-label" role="presentation" cellspacing="0" cellpadding="0" border="0" style="display:inline-table;"><tr><td style="padding:0;text-align:left;white-space:nowrap;"><span style="color:#e8c896;font-size:12px;font-weight:700;line-height:1.8;">Career Fair</span><span style="margin-left:10px;padding-left:10px;border-left:1px solid #655139;color:#bcb1a0;font-size:12px;line-height:1.8;">Issue 22</span></td></tr></table>
+<table class="email-event-label" role="presentation" cellspacing="0" cellpadding="0" border="0" style="display:inline-table;"><tr><td style="padding:0;text-align:left;white-space:nowrap;"><span style="color:#e8c896;font-size:12px;font-weight:700;line-height:1.8;">Industrial Week 2027</span><span style="margin-left:10px;padding-left:10px;border-left:1px solid #655139;color:#bcb1a0;font-size:12px;line-height:1.8;">Issue 22</span></td></tr></table>
 </td></tr></table>
 </td></tr>
 <tr><td style="padding:0 36px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td height="1" bgcolor="#514332" style="height:1px;font-size:0;line-height:1px;background-color:#514332;">&nbsp;</td></tr></table></td></tr>
@@ -177,15 +177,15 @@ ${paragraph(expiry)}${paragraph(content.explanation)}${communityHtml}
 </td></tr>
 <tr><td style="padding:0 36px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td height="2" bgcolor="#b8894f" style="height:2px;font-size:0;line-height:2px;background-color:#b8894f;">&nbsp;</td></tr></table></td></tr>
 <tr><td class="email-footer" bgcolor="#111110" style="padding:28px 36px 30px;background-color:#111110;border-radius:0 0 20px 20px;">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td class="email-stack" valign="top" style="vertical-align:top;"><p style="margin:0;color:#e8c896;font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:1.2;">Exposition</p><p style="margin:7px 0 0;color:#f0e7da;font-size:11px;font-weight:700;letter-spacing:1.5px;line-height:1.8;">CAREER FAIR</p></td><td class="email-stack email-footer-links" align="right" valign="middle" style="padding-left:18px;text-align:right;vertical-align:middle;"><a class="email-footer-link" href="${escapeHtml(mainWebsite)}" style="display:inline-block;color:#e8c896;font-size:12px;line-height:1.8;text-decoration:underline;">Visit Exposition</a><span style="color:#514332;font-size:12px;">&nbsp;&nbsp;/&nbsp;&nbsp;</span><a class="email-footer-link" href="${escapeHtml(privacyUrl)}" style="display:inline-block;color:#e8c896;font-size:12px;line-height:1.8;text-decoration:underline;">Privacy notice</a></td></tr></table>
-<p style="margin:20px 0 0;color:#c2b9ac;font-size:12px;line-height:1.9;">Exposition Career Fair organising committee<br>Industrial Management Science Students' Association<br>University of Kelaniya</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td class="email-stack" valign="top" style="vertical-align:top;"><p style="margin:0;color:#e8c896;font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:1.2;">Exposition</p><p style="margin:7px 0 0;color:#f0e7da;font-size:11px;font-weight:700;letter-spacing:1.5px;line-height:1.8;">INDUSTRIAL WEEK</p></td><td class="email-stack email-footer-links" align="right" valign="middle" style="padding-left:18px;text-align:right;vertical-align:middle;"><a class="email-footer-link" href="${escapeHtml(mainWebsite)}" style="display:inline-block;color:#e8c896;font-size:12px;line-height:1.8;text-decoration:underline;">Visit Exposition</a><span style="color:#514332;font-size:12px;">&nbsp;&nbsp;/&nbsp;&nbsp;</span><a class="email-footer-link" href="${escapeHtml(privacyUrl)}" style="display:inline-block;color:#e8c896;font-size:12px;line-height:1.8;text-decoration:underline;">Privacy notice</a></td></tr></table>
+<p style="margin:20px 0 0;color:#c2b9ac;font-size:12px;line-height:1.9;">Exposition Industrial Week organising committee<br>Industrial Management Science Students' Association<br>University of Kelaniya</p>
 <p style="margin:12px 0 0;font-size:12px;line-height:1.8;"><a href="mailto:exposition.mit@gmail.com" style="color:#e8c896;text-decoration:underline;word-break:break-word;">exposition.mit@gmail.com</a></p>
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:22px;"><tr><td style="border-top:1px solid #30302b;padding-top:20px;"><p style="margin:0 0 12px;color:#aaa59d;font-size:11px;line-height:1.9;">This is a transactional email about your Career Fair registration or organiser account. Keep personal verification and account-access links private.</p><p style="margin:0;color:#aaa59d;font-size:11px;line-height:1.9;">${escapeHtml(content.ignore)}</p></td></tr></table>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:22px;"><tr><td style="border-top:1px solid #30302b;padding-top:20px;"><p style="margin:0 0 12px;color:#aaa59d;font-size:11px;line-height:1.9;">This is a transactional email about your Industrial Week registration or organiser account. Keep personal verification and account-access links private.</p><p style="margin:0;color:#aaa59d;font-size:11px;line-height:1.9;">${escapeHtml(content.ignore)}</p></td></tr></table>
 </td></tr></table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr></table></body></html>`;
   const text = [
-    "EXPOSITION CAREER FAIR",
+    "EXPOSITION INDUSTRIAL WEEK",
     content.heading,
     greeting,
     content.introduction,
@@ -195,12 +195,12 @@ ${paragraph(expiry)}${paragraph(content.explanation)}${communityHtml}
     content.explanation,
     candidate && communityUrl ? `WhatsApp community: ${communityUrl}` : null,
     content.ignore,
-    "Exposition Career Fair organising committee",
+    "Exposition Industrial Week organising committee",
     "Industrial Management Science Students' Association | University of Kelaniya",
     "Contact: exposition.mit@gmail.com",
     `Visit Exposition: ${mainWebsite}`,
     `Privacy notice: ${privacyUrl}`,
-    "This is a transactional email about your Career Fair registration or organiser account. Keep personal verification and account-access links private.",
+    "This is a transactional email about your Industrial Week registration or organiser account. Keep personal verification and account-access links private.",
   ]
     .filter(Boolean)
     .join("\n\n");

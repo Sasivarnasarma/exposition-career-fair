@@ -59,7 +59,10 @@ test("untrusted names, references and URL attributes are HTML escaped", () => {
   assert.ok(message.html.includes("&quot;"));
   assert.ok(message.html.includes("?one=1&amp;two=2"));
   assert.ok(message.text.includes('<img src=x onerror="alert(1)">'));
-  assert.equal(message.subject, "Your Exposition Career Fair pre-registration");
+  assert.equal(
+    message.subject,
+    "Your Industrial Week 2027 interview registration",
+  );
 });
 test("unsafe action, footer and community URLs are rejected without reflecting them", () => {
   for (const url of [

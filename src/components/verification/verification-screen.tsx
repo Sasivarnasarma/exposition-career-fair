@@ -200,14 +200,14 @@ export function VerificationScreen() {
             No account needed
           </span>
         </div>
-        <p className="eyebrow">Exposition Career Fair</p>
+        <p className="eyebrow">Exposition Industrial Week</p>
         <h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
           {verified ? "Your email is verified." : "Confirm your email."}
         </h1>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
           {verified
             ? "The organising team can now recognise this address as verified for your registration."
-            : "Verify the address used for your Career Fair pre-registration. This confirms email ownership; it does not create a candidate account."}
+            : "Verify the address used for your Industrial Week pre-registration. This confirms email ownership; it does not create a candidate account."}
         </p>
         <div
           ref={status}
@@ -228,7 +228,7 @@ export function VerificationScreen() {
             <div className="rounded-2xl border border-primary/25 bg-primary/5 p-5 text-sm leading-7">
               {outcome === "already-verified"
                 ? "This email address was already verified. You do not need to verify it again."
-                : "Email verification is complete. Every registered participant can take part in an interview at the Career Fair. Employment is not guaranteed."}
+                : "Email verification is complete. Every registered participant can take part in an interview at Industrial Week. Employment is not guaranteed."}
             </div>
           ) : outcome === "invalid" ? (
             <p className="rounded-2xl border border-border p-5 text-sm leading-7">
@@ -361,7 +361,7 @@ export function VerificationScreen() {
             href="/"
             className="inline-flex min-h-11 items-center gap-2 rounded-lg text-primary hover:underline hover:underline-offset-4"
           >
-            Back to the Career Fair
+            Back to Industrial Week
             <ArrowRight aria-hidden className="size-4" />
           </Link>
           <Link

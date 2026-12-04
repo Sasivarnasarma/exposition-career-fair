@@ -45,7 +45,7 @@ export function SiteHeader() {
             })}
           >
             <ArrowLeft aria-hidden="true" />
-            Career Fair
+            Industrial Week
           </Link>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
@@ -60,7 +60,7 @@ export function SiteHeader() {
                 href="/#previous-fair"
                 className="inline-flex min-h-11 items-center rounded-lg text-sm text-muted-foreground hover:text-primary"
               >
-                Previous fair
+                Previous event
               </Link>
             </div>
             <a

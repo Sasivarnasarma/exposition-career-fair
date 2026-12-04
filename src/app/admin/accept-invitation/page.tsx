@@ -23,7 +23,7 @@ export default function AcceptInvitationPage() {
             Organiser invitation
           </span>
         </div>
-        <p className="eyebrow">Exposition Career Fair</p>
+        <p className="eyebrow">Exposition Industrial Week</p>
         <h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
           Join the organising team.
         </h1>

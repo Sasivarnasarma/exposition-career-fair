@@ -15,11 +15,11 @@ export function AuthScreen({ mode }: { mode: "login" | "forgot" | "reset" }) {
       <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-border bg-card surface-panel lg:grid-cols-[0.85fr_1fr]">
         <aside
           className="relative hidden min-h-[36rem] overflow-hidden lg:block"
-          aria-label="From the previous Career Fair"
+          aria-label="From the previous Exposition event"
         >
           <Image
             src={photo}
-            alt="A candidate in conversation at the previous Exposition Career Fair"
+            alt="A candidate in conversation at the previous Exposition event"
             fill
             sizes="440px"
             className="object-cover"
@@ -30,7 +30,9 @@ export function AuthScreen({ mode }: { mode: "login" | "forgot" | "reset" }) {
             className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"
           />
           <div className="absolute inset-x-0 bottom-0 p-9 text-white">
-            <p className="mb-4 text-sm text-white/80">Exposition Career Fair</p>
+            <p className="mb-4 text-sm text-white/80">
+              Exposition Industrial Week
+            </p>
             <p className="max-w-[14ch] font-display text-4xl leading-tight">
               Behind every opportunity, a conversation.
             </p>
@@ -53,7 +55,7 @@ export function AuthScreen({ mode }: { mode: "login" | "forgot" | "reset" }) {
           </h1>
           <p className="mt-4 max-w-sm text-sm leading-7 text-muted-foreground">
             {mode === "login"
-              ? "Sign in to manage registrations and prepare for the Career Fair."
+              ? "Sign in to manage registrations and prepare for Industrial Week."
               : mode === "forgot"
                 ? "Enter your organiser email to request a password-reset link."
                 : "Choose a strong password for your organiser account."}

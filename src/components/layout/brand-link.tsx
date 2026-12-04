@@ -19,7 +19,7 @@ export function BrandLink({ children }: { children: ReactNode }) {
     <>
       <Link
         href={routes.home}
-        aria-label="Exposition Career Fair home"
+        aria-label="Exposition Industrial Week home"
         className="inline-flex shrink-0 flex-col gap-1 rounded-lg"
         onClick={(event) => {
           if (

@@ -1,9 +1,11 @@
+import "./load-env";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderEmail, type EmailKind } from "../src/server/email/templates";
+import { canonicalOrigin } from "../src/config/seo";
 
 function previewEmails() {
-  const directory = "docs/email-previews";
+  const directory = "email-previews";
   mkdirSync(directory, { recursive: true });
   const examples: { kind: EmailKind; actionUrl: string; name: string }[] = [
     {
@@ -38,6 +40,10 @@ function previewEmails() {
       actionUrl: example.actionUrl,
       reference: "EXPO-2027-EXAMPLE-REFERENCE",
       mainWebsite: "https://exposition.lk",
+      logoUrl:
+        process.env.EMAIL_LOGO_URL?.trim() ||
+        new URL("/images/brand/exposition-issue-22-email.png", canonicalOrigin)
+          .href,
       whatsappUrl: "https://chat.whatsapp.com/example",
     });
     writeFileSync(join(directory, `${example.name}.html`), message.html);

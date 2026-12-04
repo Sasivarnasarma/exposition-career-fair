@@ -18,12 +18,24 @@ async function seed() {
           data: [
             {
               id: "issue-22-2027",
-              name: "Exposition Issue 22 Career Fair",
+              name: "Industrial Week 2027",
               year: 2027,
               privacyVersion: "draft-not-for-consent",
               registrationOpen: false,
             },
           ],
+        });
+        await tx.eventEdition.updateMany({
+          where: {
+            id: "issue-22-2027",
+            name: {
+              in: [
+                "Exposition Issue 22 Career Fair",
+                "Exposition Issue 22 Industrial Week",
+              ],
+            },
+          },
+          data: { name: "Industrial Week 2027" },
         });
         await tx.eventEdition.updateMany({
           where: {

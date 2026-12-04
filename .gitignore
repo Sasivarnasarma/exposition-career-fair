@@ -50,3 +50,6 @@ next-env.d.ts
 /.next-production/
 
 /.next-qa/
+
+# Generated email previews
+/email-previews/

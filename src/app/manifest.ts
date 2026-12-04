@@ -3,9 +3,10 @@ import { site } from "@/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: site.name,
-    short_name: "Career Fair",
-    description: "Exposition Career Fair at the University of Kelaniya",
+    name: `${site.name} ${site.year}`,
+    short_name: "Industrial Week",
+    description:
+      "Meet employers and take part in industry interviews at Industrial Week 2027, organised by Exposition IMSSA.",
     start_url: "/",
     scope: "/",
     display: "browser",

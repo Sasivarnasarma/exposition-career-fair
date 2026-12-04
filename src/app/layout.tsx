@@ -24,12 +24,12 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(canonicalOrigin),
-  applicationName: "Exposition Career Fair",
+  applicationName: "Industrial Week 2027",
   category: "education",
   authors: [
     { name: "Sasivarnasarma", url: "https://github.com/Sasivarnasarma" },
   ],
-  creator: "Exposition Career Fair organising committee",
+  creator: "Exposition Industrial Week organising committee",
   formatDetection: { telephone: false },
   robots: {
     index: searchIndexingEnabled(),
@@ -43,20 +43,20 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_LK",
-    siteName: "Exposition Career Fair",
-    title: "Exposition Career Fair",
+    siteName: "Industrial Week 2027",
+    title: "Industrial Week 2027",
     description: siteDescription,
     images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Exposition Career Fair",
+    title: "Industrial Week 2027",
     description: siteDescription,
     images: [socialImage.url],
   },
   title: {
-    default: "Exposition Career Fair",
-    template: "%s | Exposition Career Fair",
+    default: "Industrial Week 2027",
+    template: "%s | Industrial Week 2027",
   },
   description: siteDescription,
 };

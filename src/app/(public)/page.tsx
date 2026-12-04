@@ -51,20 +51,20 @@ export default function Home() {
                 aria-hidden
                 className="h-px w-6 shrink-0 bg-primary/60 sm:w-8"
               />
-              Exposition Career Fair {site.year}
+              Exposition · {site.edition}
             </p>
             <h1
               id="hero-title"
               className="hero-enter hero-enter-1 max-w-[15ch] font-display text-[clamp(2.5rem,7.5vw,4.5rem)] leading-[1.08] lg:max-w-[14ch] lg:text-[clamp(3rem,4.8vw,4.75rem)]"
             >
-              Your next chapter starts with a conversation.
+              Industrial Week {site.year}
             </h1>
             <p className="hero-enter hero-enter-2 mt-7 max-w-[48ch] text-base leading-8 text-muted-foreground">
-              Explore career paths, meet potential employers and discover where
-              your skills could take you.
+              Meet employers. Explore opportunities. Take part in interviews.
             </p>
             <p className="hero-enter hero-enter-2 mt-3 text-sm leading-7 text-muted-foreground">
-              For undergraduates and recent graduates.
+              Register for the industry interview programme at Exposition
+              Industrial Week. Open to undergraduates and recent graduates.
             </p>
             <div className="hero-enter hero-enter-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 max-sm:[&>a:first-child]:w-full">
               <RegistrationLink />
@@ -93,7 +93,7 @@ export default function Home() {
                 </div>
                 <figcaption className="pointer-events-none absolute right-5 bottom-16 left-5 text-white sm:right-7 sm:bottom-10 sm:left-[43%]">
                   <p className="mb-2 text-xs text-white/85">
-                    From the previous fair
+                    From the previous event
                   </p>
                   <p className="max-w-[16ch] text-lg leading-snug font-medium sm:text-2xl">
                     Real conversations. New perspectives.
@@ -121,12 +121,14 @@ export default function Home() {
       >
         <div className="grid gap-8 sm:grid-cols-[1.25fr_1fr_1fr] sm:items-center sm:gap-10">
           <div>
-            <p className="text-sm text-primary">The previous Career Fair</p>
+            <p className="text-sm text-primary">
+              The previous Exposition event
+            </p>
             <h2
               id="previous-heading"
               className="mt-3 font-display text-3xl leading-tight sm:text-4xl"
             >
-              A fair full of first conversations.
+              First conversations. New possibilities.
             </h2>
           </div>
           <div className="flex items-start gap-4 sm:border-l sm:border-border sm:pl-8">
@@ -174,7 +176,7 @@ export default function Home() {
         <Reveal>
           <div className="grid gap-5 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
-              <p className="eyebrow">Your route to the fair</p>
+              <p className="eyebrow">Your route to industry interviews</p>
               <h2
                 id="journey-heading"
                 className="mt-3 max-w-[20ch] font-display text-3xl leading-tight sm:text-4xl"

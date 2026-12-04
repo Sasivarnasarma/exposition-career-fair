@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 const sections = [
   [
     "Who handles your information",
-    `${site.organiser}, ${site.university}, organises the Exposition Career Fair. The organising team manages candidate information for this event.`,
+    `${site.organiser}, ${site.university}, organises the Exposition Industrial Week. The organising team manages candidate information for this event.`,
   ],
   [
     "What we collect",
@@ -12,7 +12,7 @@ const sections = [
   ],
   [
     "Why we use it",
-    "We use these details to organise the Career Fair, prepare candidate information, communicate about your registration, verify email ownership, and understand participation. Event-update consent is optional and recorded separately from privacy agreement. Every registered participant can take part in an interview at the Career Fair. Employment is not guaranteed.",
+    "We use these details to organise Industrial Week, prepare candidate information, communicate about your registration, verify email ownership, and understand participation. Event-update consent is optional and recorded separately from privacy agreement. Every registered participant can take part in an interview at Industrial Week. Employment is not guaranteed.",
   ],
   [
     "Access and employer sharing",
@@ -28,7 +28,7 @@ const sections = [
   ],
   [
     "Retention and deletion",
-    `Candidate data is retained for ${privacy.retentionDaysAfterEvent} days after the Career Fair, then deleted or anonymised. The organising team must include associated consent, verification and pending email records and organiser exports in this process. Provider backups may retain copies until normal expiry. Minimal administrative audit records may remain to document authorised actions. The final event date will be announced separately.`,
+    `Candidate data is retained for ${privacy.retentionDaysAfterEvent} days after Industrial Week, then deleted or anonymised. The organising team must include associated consent, verification and pending email records and organiser exports in this process. Provider backups may retain copies until normal expiry. Minimal administrative audit records may remain to document authorised actions. The final event date will be announced separately.`,
   ],
   [
     "Your requests and choices",
@@ -65,7 +65,7 @@ export function PrivacyNoticeContent() {
           {privacy.contactEmail}
         </a>
         <p className="mt-2 text-xs leading-6 text-muted-foreground">
-          Use the subject Career Fair privacy request. This is the published
+          Use the subject Industrial Week privacy request. This is the published
           general organising contact.
         </p>
       </section>

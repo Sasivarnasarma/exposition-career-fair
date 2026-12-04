@@ -58,7 +58,7 @@ export function SiteFooter() {
               of Industrial Management, University of Kelaniya.
             </p>
             <p className="mt-3 max-w-md text-xs leading-6">
-              Career Fair organised by the {site.organiser}.
+              Industrial Week organised by the {site.organiser}.
             </p>
           </div>
           <div className="md:text-right">
@@ -106,7 +106,7 @@ export function SiteFooter() {
             href="/"
             className="inline-flex min-h-11 items-center rounded-lg hover:text-primary"
           >
-            Career Fair
+            Industrial Week
           </Link>
           <Link
             href="/register"
@@ -118,7 +118,7 @@ export function SiteFooter() {
             href="/#fair-gallery"
             className="inline-flex min-h-11 items-center rounded-lg hover:text-primary"
           >
-            Previous fair photos
+            Previous event photos
           </Link>
           <Link
             href="/verify-email"

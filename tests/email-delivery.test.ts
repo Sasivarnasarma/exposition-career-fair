@@ -20,7 +20,7 @@ afterEach(() => {
   Object.assign(process.env, originalEnv);
 });
 const message: EmailMessage = {
-  from: "Exposition Career Fair <fair@example.org>",
+  from: "Exposition Industrial Week <fair@example.org>",
   to: ["recipient@example.org"],
   subject: "Example confirmation",
   html: "<p>Example content</p>",
@@ -101,7 +101,7 @@ test("sender configuration supports explicit sender and fallback without header 
   delete process.env.RESEND_FROM_EMAIL;
   assert.throws(emailSender, { message: "Email sender is not configured" });
   process.env.RESEND_FROM_EMAIL = "fair@example.org";
-  assert.equal(emailSender(), "Exposition Career Fair <fair@example.org>");
+  assert.equal(emailSender(), "Exposition Industrial Week <fair@example.org>");
   process.env.FROM_NAME = "Example Organisers";
   assert.equal(emailSender(), "Example Organisers <fair@example.org>");
   process.env.EMAIL_FROM = "Fair Team <team@example.org>";

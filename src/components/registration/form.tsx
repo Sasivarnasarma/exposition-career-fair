@@ -1,5 +1,6 @@
 "use client";
 import { queueRegistrationCelebration } from "./celebration";
+import { PreRegistrationNotice } from "./pre-registration-notice";
 import { Collaboration } from "@/components/landing/collaboration";
 import { saveDraft } from "./draft-storage";
 import { useRouter } from "next/navigation";
@@ -409,15 +410,21 @@ export function RegistrationForm({
       tabIndex={-1}
       className="site-container py-12 sm:py-20"
     >
+      <PreRegistrationNotice />
       <div className="mb-10 grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
         <div className="max-w-2xl">
-          <p className="eyebrow">Exposition Career Fair {options.year}</p>
-          <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">
-            Start your next conversation.
+          <p className="eyebrow">Exposition Industrial Week {options.year}</p>
+          <h1
+            id="registration-introduction"
+            tabIndex={-1}
+            className="mt-3 font-display text-4xl leading-tight outline-none sm:text-5xl"
+          >
+            Register for industry interviews.
           </h1>
           <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
-            Tell us about yourself and the opportunities you&apos;re looking
-            for. Four steps to start a new conversation.
+            Join the interview programme at Industrial Week {options.year}. Tell
+            us about yourself and the opportunities you&apos;re looking for in
+            four steps.
           </p>
         </div>
         <Collaboration compact />

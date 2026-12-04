@@ -322,7 +322,7 @@ export async function createCandidateExport(request: Request) {
   return new Response(stream, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="career-fair-${scope}-registrations.csv"`,
+      "Content-Disposition": `attachment; filename="industrial-week-${scope}-registrations.csv"`,
       "Cache-Control": "private, no-store, max-age=0",
       Pragma: "no-cache",
       "X-Content-Type-Options": "nosniff",

@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import robots from "../src/app/robots";
 import sitemap from "../src/app/sitemap";
 import manifest from "../src/app/manifest";
+import { site } from "../src/config/site";
 import {
   canonicalOrigin,
   publicPageMetadata,
@@ -51,6 +52,8 @@ test("sitemap exposes public content and previews are excluded", () => {
 });
 
 test("public metadata has route-specific canonical and share destinations", () => {
+  assert.equal(site.name, "Industrial Week");
+  assert.equal(manifest().name, "Industrial Week 2027");
   const metadata = publicPageMetadata(
     "/privacy",
     "Privacy notice",
@@ -74,7 +77,7 @@ test("brand icons and social artwork have the correct dimensions and formats", a
     ["src/app/icon.png", 512, 512],
     ["src/app/apple-icon.png", 180, 180],
     ["public/images/brand/icon-192.png", 192, 192],
-    ["public/images/brand/career-fair-social.png", 1200, 630],
+    ["public/images/brand/industrial-week-social.png", 1200, 630],
   ] as const) {
     const data = await sharp(path).metadata();
     assert.equal(data.width, width);

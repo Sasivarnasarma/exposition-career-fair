@@ -20,7 +20,7 @@ async function AccessBoundary({ children }: { children: React.ReactNode }) {
         <div className="hidden px-4 lg:block">
           <p className="text-sm font-medium text-foreground">Your workspace</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Career Fair workspace
+            Industrial Week workspace
           </p>
         </div>
         <WorkspaceNav superAdmin={admin.role === "SUPER_ADMIN"} />

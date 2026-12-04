@@ -56,7 +56,7 @@ export function RegistrationSlideshow() {
     "inline-flex size-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-secondary hover:text-primary";
   return (
     <section
-      aria-label="Previous Career Fair photographs"
+      aria-label="Previous Exposition event photographs"
       aria-roledescription="carousel"
       className="hidden overflow-hidden rounded-2xl border border-border bg-card lg:block"
       onMouseEnter={() => setHovered(true)}
@@ -114,7 +114,7 @@ export function RegistrationSlideshow() {
           One conversation. A new direction.
         </p>
         <p className="mt-2 text-xs leading-6 text-muted-foreground">
-          Moments from the previous Career Fair.
+          Moments from the previous Exposition event.
         </p>
         <div className="mt-3 flex items-center justify-between border-t border-border pt-2">
           <div className="flex gap-1">

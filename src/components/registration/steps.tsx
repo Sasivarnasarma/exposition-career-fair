@@ -418,7 +418,7 @@ export function ReviewStep({
       </div>
       <SelectField
         name="additional.referralSourceId"
-        label="How did you hear about the Career Fair?"
+        label="How did you hear about Industrial Week?"
         options={options.referrals}
       />
       {values.additional.referralSourceId === "referral-other" && (
@@ -432,7 +432,7 @@ export function ReviewStep({
         {[
           [
             "additional.updates",
-            "I would like to receive updates about this Career Fair.",
+            "I would like to receive updates about Industrial Week.",
             true,
           ],
           [
@@ -492,9 +492,9 @@ export function ReviewStep({
           className="mt-1 size-5 shrink-0 text-primary"
         />
         <p className="text-xs leading-6 text-muted-foreground">
-          Every registered participant can take part in an interview at the
-          Career Fair. Employment is not guaranteed. Registration does not give
-          permission for future employer sharing.
+          Every registered participant can take part in an interview at
+          Industrial Week. Employment is not guaranteed. Registration does not
+          give permission for future employer sharing.
         </p>
       </div>
     </div>

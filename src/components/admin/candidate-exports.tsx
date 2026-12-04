@@ -61,7 +61,7 @@ export function CandidateExports({
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `career-fair-${scope}-registrations.csv`;
+      link.download = `industrial-week-${scope}-registrations.csv`;
       document.body.appendChild(link);
       link.click();
       link.remove();

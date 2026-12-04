@@ -19,7 +19,7 @@ export function emailAppOrigin() {
 export function emailSender() {
   const value =
     process.env.EMAIL_FROM ||
-    `${process.env.FROM_NAME || "Exposition Career Fair"} <${process.env.RESEND_FROM_EMAIL || ""}>`;
+    `${process.env.FROM_NAME || "Exposition Industrial Week"} <${process.env.RESEND_FROM_EMAIL || ""}>`;
   const address = value.match(/<([^<>]+)>$/)?.[1] || value;
   if (!z.email().safeParse(address).success || /[\r\n]/.test(value))
     throw new Error("Email sender is not configured");

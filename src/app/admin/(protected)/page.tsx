@@ -86,7 +86,7 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Search> }) {
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <p className="mb-2 text-sm text-primary">
-            {stats.event?.name || "Career Fair"}
+            {stats.event?.name || "Industrial Week"}
           </p>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             Event overview

@@ -17,7 +17,7 @@ export function Brand() {
         aria-hidden="true"
         className="text-[11px] font-medium tracking-wide text-muted-foreground"
       >
-        Career Fair {site.year}
+        Industrial Week {site.year}
       </span>
     </BrandLink>
   );

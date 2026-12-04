@@ -9,7 +9,7 @@ import { NotFoundRescue } from "@/components/ui/not-found-rescue";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "Find your way back to Exposition Career Fair.",
+  description: "Find your way back to Exposition Industrial Week.",
   robots: { index: false, follow: true },
 };
 
@@ -39,7 +39,7 @@ export default function NotFound() {
           <div className="hero-enter min-w-0">
             <NotFoundRescue />
             <p className="mt-7 text-center text-xs leading-6 text-muted-foreground">
-              A small detour. The fair is still this way.
+              A small detour. Your next opportunity is still this way.
             </p>
           </div>
 
@@ -49,16 +49,16 @@ export default function NotFound() {
               id="not-found-title"
               className="mt-4 max-w-[17ch] font-display text-4xl leading-[1.1] sm:text-5xl xl:text-6xl"
             >
-              Let’s get you back to the fair.
+              Let’s get you back to Industrial Week.
             </h1>
             <p className="mt-6 max-w-[43ch] text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
               This link may be out of date, or the address may be incorrect.
-              Return to the Career Fair to find what you need.
+              Return to Industrial Week to find what you need.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href={routes.home} className={buttonVariants()}>
                 <ArrowLeft aria-hidden />
-                Back to the Career Fair
+                Back to Industrial Week
               </Link>
               <Link
                 href={routes.register}
@@ -85,7 +85,7 @@ export default function NotFound() {
       </main>
 
       <footer className="site-container flex flex-col gap-2 border-t border-border py-5 text-xs leading-6 text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>Exposition Career Fair · {site.edition}</p>
+        <p>Exposition Industrial Week · {site.edition}</p>
         {site.contactEmail && (
           <a
             href={`mailto:${site.contactEmail}`}

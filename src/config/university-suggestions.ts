@@ -1,4 +1,4 @@
-// Suggested names supplied for the Career Fair. Unlisted institutions remain valid.
+// Suggested names supplied for Industrial Week. Unlisted institutions remain valid.
 export const universitySuggestions = [
   "University of Moratuwa",
   "University of Kelaniya",

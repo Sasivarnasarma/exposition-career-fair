@@ -60,9 +60,10 @@ export function Collaboration({ compact = false }: { compact?: boolean }) {
               networking, it supports learning and professional development.
             </p>
             <p className="mt-4 text-justify text-sm leading-7 text-muted-foreground">
-              For this Career Fair, Exposition and IEEE Sri Lanka are bringing
-              our communities together to help undergraduates and recent
-              graduates connect with industry and explore their next step.
+              For Industrial Week 2027, Exposition and IEEE Sri Lanka are
+              bringing our communities together to help undergraduates and
+              recent graduates connect with industry and explore their next
+              step.
             </p>
             <a
               href="https://www.ieee.lk/"

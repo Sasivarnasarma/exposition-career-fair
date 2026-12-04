@@ -2,11 +2,11 @@
 
 <img src="public/images/brand/exposition-issue-22-email.png" alt="Exposition Issue 22" width="360" />
 
-# Exposition Career Fair
+# Exposition Industrial Week
 
 **Connecting university talent with the professional world.**
 
-A standalone Career Fair portal for candidates and the organising team.<br />
+A standalone Industrial Week portal for candidates and the organising team.<br />
 Built for Exposition Issue 22 at the University of Kelaniya, in collaboration with IEEE Sri Lanka.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-0c0c0c?logo=nextdotjs&logoColor=white)
@@ -14,7 +14,7 @@ Built for Exposition Issue 22 at the University of Kelaniya, in collaboration wi
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?logo=postgresql&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-f69220?logo=pnpm&logoColor=black)
 
-[Career Fair](https://careerfair.exposition.lk) · [Exposition](https://exposition.lk) · [Get started](#get-started) · [Configuration](#configuration) · [Deployment](#deployment)
+[Industrial Week](https://careerfair.exposition.lk) · [Exposition](https://exposition.lk) · [Get started](#get-started) · [Configuration](#configuration) · [Deployment](#deployment)
 
 </div>
 
@@ -28,12 +28,12 @@ An accessible, responsive four-step form collects personal details, academic bac
 
 - Searchable university suggestions with free-text entry for unlisted institutions.
 - Multiple career interests and opportunity types, with one first preference.
-- Optional GPA, profile links and Career Fair updates.
+- Optional GPA, profile links and Industrial Week updates.
 - Session-only draft recovery, inline validation and linked error summaries.
 - Confirmation and verification emails with Exposition branding.
 - A WhatsApp community action after successful registration.
 
-Every registered participant can take part in an interview at the Career Fair. Employment is not guaranteed.
+Every registered participant can take part in an interview at Industrial Week. Employment is not guaranteed.
 
 ### For organisers
 
@@ -260,7 +260,7 @@ The Content Security Policy accommodates Next.js Cache Components, Motion and Tu
 
 <div align="center">
 
-**Exposition Career Fair · Issue 22**<br />
+**Exposition Industrial Week · Issue 22**<br />
 Organised by the Industrial Management Science Students’ Association, University of Kelaniya.<br />
 In collaboration with IEEE Sri Lanka.
 
