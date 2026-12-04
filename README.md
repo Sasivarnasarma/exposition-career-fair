@@ -41,11 +41,13 @@ The protected workspace helps authorised organisers prepare for the event:
 
 - View event statistics and registration breakdowns.
 - Search, filter and review candidate records.
+- Move registrations to the bin and restore them, comparing records when an email has been used again.
+- Keep an audit record of deletion, restoration and conflict decisions; permanent deletion is restricted to the super administrator.
 - Export filtered or event-wide CSV files.
 - Review invitation and email-delivery status.
 - Work with mobile card views, desktop tables and pagination.
 
-Candidate records are read-only, and access is checked on the server.
+Candidate details cannot be edited. Lifecycle actions are checked on the server, and bin records are excluded from active lists, dashboard totals and exports.
 
 ## Built with
 

@@ -33,6 +33,7 @@
     "http:verify": "node --conditions=react-server --import tsx scripts/verify-http.ts",
     "turnstile:verify": "node --conditions=react-server --import tsx scripts/verify-turnstile.ts",
     "admin:verify": "node --conditions=react-server --import tsx scripts/verify-admin.ts",
+    "registration:lifecycle:verify": "node --conditions=react-server --import tsx scripts/verify-registration-lifecycle.ts",
     "email:verify": "node --conditions=react-server --import tsx scripts/verify-email-lifecycle.ts"
   },
   "dependencies": {

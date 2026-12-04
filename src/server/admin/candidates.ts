@@ -26,6 +26,7 @@ export function candidateWhere(
   const q = f.q?.replace(/[\\%_]/g, "\\$&");
   return {
     eventId: selectedEventId(f.eventId),
+    deletedAt: f.status === "bin" ? { not: null } : null,
     ...(q
       ? {
           OR: [
@@ -106,7 +107,10 @@ export async function getCandidateList(
     { isolationLevel: "RepeatableRead", timeout: 15000, maxWait: 10000 },
   );
 }
-export async function getCandidateOptions(headers: Headers) {
+export async function getCandidateOptions(
+  headers: Headers,
+  status?: "active" | "bin",
+) {
   await requireAdmin(headers, "registrations:read");
   const db = getDatabase();
   const [
@@ -123,14 +127,17 @@ export async function getCandidateOptions(headers: Headers) {
       orderBy: { year: "desc" },
     }),
     db.registration.groupBy({
+      where: { deletedAt: status === "bin" ? { not: null } : null },
       by: ["institutionName"],
       orderBy: { institutionName: "asc" },
     }),
     db.registration.groupBy({
+      where: { deletedAt: status === "bin" ? { not: null } : null },
       by: ["facultyName"],
       orderBy: { facultyName: "asc" },
     }),
     db.registration.groupBy({
+      where: { deletedAt: status === "bin" ? { not: null } : null },
       by: ["degreeName"],
       orderBy: { degreeName: "asc" },
     }),
@@ -160,6 +167,8 @@ export async function getCandidateOptions(headers: Headers) {
 }
 export const candidateDetailSelect = {
   id: true,
+  deletedAt: true,
+  deletedById: true,
   event: { select: { id: true, name: true } },
   reference: true,
   fullName: true,
@@ -200,7 +209,7 @@ export const candidateDetailSelect = {
   },
 } satisfies Prisma.RegistrationSelect;
 export async function getCandidateDetail(headers: Headers, id: string) {
-  await requireAdmin(headers, "registrations:read");
+  const actor = await requireAdmin(headers, "registrations:read");
   if (!id || id.length > 120) return null;
   const row = await getDatabase().registration.findUnique({
     where: { id },
@@ -209,6 +218,8 @@ export async function getCandidateDetail(headers: Headers, id: string) {
   if (!row) return null;
   return {
     ...row,
+    canPurge: actor.role === "SUPER_ADMIN",
+    deletedAt: row.deletedAt?.toISOString() ?? null,
     gpa: row.gpa?.toString() ?? null,
     createdAt: row.createdAt.toISOString(),
     emailVerifiedAt: row.emailVerifiedAt?.toISOString() ?? null,
@@ -245,7 +256,7 @@ export async function getDashboardStats(headers: Headers, eventId?: string) {
       WITH candidates AS MATERIALIZED (
         SELECT "id", "institutionName", "facultyName", "academicYearId",
           "firstPreferencePositionId", "referralSourceId", "emailVerifiedAt"
-        FROM "Registration" WHERE "eventId" = ${id}
+        FROM "Registration" WHERE "eventId" = ${id} AND "deletedAt" IS NULL
       )
       SELECT 'totals'::text AS kind, 'accepted'::text AS label, COUNT(*)::integer AS count FROM candidates
       UNION ALL
@@ -266,7 +277,7 @@ export async function getDashboardStats(headers: Headers, eventId?: string) {
       SELECT 'referrals', o."label", COUNT(*)::integer FROM candidates c JOIN "FormOption" o ON o."id" = c."referralSourceId" GROUP BY o."id", o."label"
     `;
       const recent = await tx.registration.findMany({
-        where: { eventId: id },
+        where: { eventId: id, deletedAt: null },
         select: candidateRowSelect,
         orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         take: 5,

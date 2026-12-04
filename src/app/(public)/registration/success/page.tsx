@@ -7,6 +7,7 @@ import Image from "next/image";
 import { CheckCircle2, ArrowLeft, MailCheck } from "lucide-react";
 import { readReceipt, receiptCookieName } from "@/server/registrations/receipt";
 import { registrationSettings } from "@/server/registrations/config";
+import { getDatabase } from "@/server/db";
 import { site } from "@/config/site";
 import { Card } from "@/components/ui/card";
 import { CopyButton } from "@/components/ui/copy-button";
@@ -20,10 +21,22 @@ export const metadata: Metadata = {
 export const instant = false;
 async function Receipt() {
   await connection();
-  const receipt = readReceipt(
+  let receipt = readReceipt(
     (await cookies()).get(receiptCookieName)?.value,
     registrationSettings().eventId,
   );
+  if (
+    receipt &&
+    !(await getDatabase().registration.findFirst({
+      where: {
+        reference: receipt.reference,
+        eventId: registrationSettings().eventId,
+        deletedAt: null,
+      },
+      select: { id: true },
+    }))
+  )
+    receipt = null;
   return (
     <main
       id="main-content"

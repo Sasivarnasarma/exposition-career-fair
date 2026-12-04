@@ -18,6 +18,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { getCandidateDetail } from "@/server/admin/candidates";
+import { RegistrationActions } from "@/components/admin/registration-actions";
 
 export const metadata: Metadata = { title: "Registration details" };
 export const instant = false;
@@ -127,7 +128,7 @@ async function Registration({ params }: { params: Promise<{ id: string }> }) {
   return (
     <section className="space-y-7">
       <Link
-        href={`/admin/registrations?eventId=${encodeURIComponent(candidate.event.id)}`}
+        href={`/admin/registrations?eventId=${encodeURIComponent(candidate.event.id)}${candidate.deletedAt ? "&status=bin" : ""}`}
         className="inline-flex min-h-11 items-center gap-2 text-xs text-muted-foreground hover:text-primary"
       >
         <ArrowLeft aria-hidden className="size-4" />
@@ -148,9 +149,18 @@ async function Registration({ params }: { params: Promise<{ id: string }> }) {
         </div>
         <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/5 px-4 py-2 text-xs text-primary">
           <ShieldCheck aria-hidden className="size-4" />
-          Read-only candidate record
+          {candidate.deletedAt ? "In the bin" : "Candidate record"}
         </span>
       </div>
+      <RegistrationActions
+        id={candidate.id}
+        reference={candidate.reference}
+        fullName={candidate.fullName}
+        email={candidate.email}
+        eventId={candidate.event.id}
+        deletedAt={candidate.deletedAt}
+        canPurge={candidate.canPurge}
+      />
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
           <Section
@@ -277,11 +287,14 @@ async function Registration({ params }: { params: Promise<{ id: string }> }) {
           <section className="min-w-0 rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/[0.06] to-card p-5 sm:p-6">
             <BadgeCheck aria-hidden className="size-7 text-primary" />
             <h2 className="mt-4 text-lg font-semibold">
-              Registration accepted
+              {candidate.deletedAt
+                ? "Registration in bin"
+                : "Registration accepted"}
             </h2>
             <p className="mt-2 text-xs leading-6 text-muted-foreground">
-              This application is stored successfully. Email ownership is
-              tracked separately.
+              {candidate.deletedAt
+                ? "This record is retained for restoration and is excluded from active registrations."
+                : "This application is stored successfully. Email ownership is tracked separately."}
             </p>
             <dl className="mt-6 space-y-5">
               <Value label="Reference">

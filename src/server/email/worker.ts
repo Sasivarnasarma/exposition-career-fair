@@ -62,6 +62,7 @@ async function payload(job: EmailJob) {
   const db = getDatabase();
   return db.$transaction(
     async (tx) => {
+      await tx.$queryRaw`SELECT "id" FROM "Registration" WHERE "id"=${job.registrationId!} FOR UPDATE`;
       const current = await tx.emailJob.findFirst({
         where: { id: job.id, state: "PROCESSING", leaseToken: job.leaseToken },
       });
@@ -73,6 +74,7 @@ async function payload(job: EmailJob) {
       const registration = await tx.registration.findUniqueOrThrow({
         where: { id: job.registrationId! },
       });
+      if (registration.deletedAt) return null;
       const token = randomEmailToken();
       const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000);
       const url = new URL("/verify-email", emailAppOrigin());
@@ -103,12 +105,16 @@ async function payload(job: EmailJob) {
   );
 }
 async function obsolete(job: EmailJob) {
-  if (job.kind === "CANDIDATE_VERIFICATION" && job.registrationId) {
+  if (job.registrationId) {
     const record = await getDatabase().registration.findUnique({
       where: { id: job.registrationId },
-      select: { emailVerifiedAt: true },
+      select: { emailVerifiedAt: true, deletedAt: true },
     });
-    return !record || !!record.emailVerifiedAt;
+    return (
+      !record ||
+      !!record.deletedAt ||
+      (job.kind === "CANDIDATE_VERIFICATION" && !!record.emailVerifiedAt)
+    );
   }
   if (
     job.kind === "ADMIN_INVITATION" &&
@@ -173,6 +179,15 @@ export async function runEmailWorker(options: WorkerOptions = {}) {
       }
       const message = await payload(job);
       if (!message) continue;
+      const currentLease = await getDatabase().emailJob.findFirst({
+        where: { id: job.id, state: "PROCESSING", leaseToken: job.leaseToken },
+        select: { id: true },
+      });
+      if (!currentLease || (await obsolete(job))) {
+        await finish(job, "CANCELLED", "LINK_EXPIRED_OR_OBSOLETE");
+        result.cancelled++;
+        continue;
+      }
       if (job.kind === "ADMIN_PASSWORD_RESET") {
         const user = await getDatabase().user.findUnique({
           where: { email: message.to[0] },

@@ -21,15 +21,30 @@ export async function consumeCandidateToken(token: string) {
     async (tx) => {
       const value = await tx.candidateVerification.findUnique({
         where: { tokenHash: hashEmailToken(token) },
-        include: { registration: { select: { emailVerifiedAt: true } } },
+        include: {
+          registration: { select: { emailVerifiedAt: true, deletedAt: true } },
+        },
       });
-      if (!value)
+      if (!value || value.revokedAt || value.registration.deletedAt)
         throw new AppError(
           "INVALID_REQUEST",
           400,
           "This verification link is invalid or expired. Please request a new one.",
         );
-      if (value.consumedAt) return { status: "already-verified" as const };
+      await tx.$queryRaw`SELECT "id" FROM "Registration" WHERE "id"=${value.registrationId} FOR UPDATE`;
+      const active = await tx.registration.findFirst({
+        where: { id: value.registrationId, deletedAt: null },
+      });
+      const freshToken = await tx.candidateVerification.findUnique({
+        where: { id: value.id },
+      });
+      if (!active || !freshToken || freshToken.revokedAt)
+        throw new AppError(
+          "INVALID_REQUEST",
+          400,
+          "This verification link is invalid or expired. Please request a new one.",
+        );
+      if (freshToken.consumedAt) return { status: "already-verified" as const };
       const now = new Date();
       if (value.expiresAt <= now)
         throw new AppError(
@@ -38,12 +53,21 @@ export async function consumeCandidateToken(token: string) {
           "This verification link is invalid or expired. Please request a new one.",
         );
       const claimed = await tx.candidateVerification.updateMany({
-        where: { id: value.id, consumedAt: null, expiresAt: { gt: now } },
+        where: {
+          id: value.id,
+          consumedAt: null,
+          revokedAt: null,
+          expiresAt: { gt: now },
+        },
         data: { consumedAt: now },
       });
       if (!claimed.count) return { status: "already-verified" as const };
       const updated = await tx.registration.updateMany({
-        where: { id: value.registrationId, emailVerifiedAt: null },
+        where: {
+          id: value.registrationId,
+          emailVerifiedAt: null,
+          deletedAt: null,
+        },
         data: { emailVerifiedAt: now },
       });
       await tx.emailJob.updateMany({
@@ -74,21 +98,17 @@ export async function queueCandidateResend(email: string) {
   const { eventId } = registrationSettings();
   return getDatabase().$transaction(
     async (tx) => {
-      const record = await tx.registration.findUnique({
-        where: { eventId_email: { eventId, email } },
+      const record = await tx.registration.findFirst({
+        where: { eventId, email, deletedAt: null },
       });
       if (!record || record.emailVerifiedAt) return;
       await tx.$queryRaw`SELECT "id" FROM "Registration" WHERE "id"=${record.id} FOR UPDATE`;
-      if (
-        (
-          await tx.registration.findUnique({
-            where: { id: record.id },
-            select: { emailVerifiedAt: true },
-          })
-        )?.emailVerifiedAt
-      )
-        return;
-      const dedupeKey = `candidate-verification:${record.id}:${Math.floor(Date.now() / 300000)}`;
+      const current = await tx.registration.findUnique({
+        where: { id: record.id },
+        select: { emailVerifiedAt: true, deletedAt: true, updatedAt: true },
+      });
+      if (!current || current.deletedAt || current.emailVerifiedAt) return;
+      const dedupeKey = `candidate-verification:${record.id}:${current.updatedAt.getTime()}:${Math.floor(Date.now() / 300000)}`;
       if (await tx.emailJob.findUnique({ where: { dedupeKey } })) return;
       const token = randomEmailToken();
       const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000);

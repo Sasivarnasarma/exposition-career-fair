@@ -103,6 +103,56 @@ test("database enforces normalized email and per-event uniqueness", async () => 
   await assert.rejects(writeRegistration("duplicate", "candidate@example.org"));
 });
 
+test("bin records allow re-registration but restoring cannot create two active emails", async () => {
+  await writeRegistration("bin-old", "bin@example.org");
+  await db.exec(
+    `UPDATE "Registration" SET "deletedAt"=NOW(), "deletedById"='fixture-admin' WHERE id='bin-old'`,
+  );
+  await writeRegistration("bin-new", "bin@example.org");
+  await assert.rejects(writeRegistration("bin-third", "bin@example.org"));
+  await assert.rejects(
+    db.exec(`UPDATE "Registration" SET "deletedAt"=NULL WHERE id='bin-old'`),
+  );
+  await db.transaction(async (tx) => {
+    await tx.exec(
+      `UPDATE "Registration" SET "deletedAt"=NOW() WHERE id='bin-new'`,
+    );
+    await tx.exec(
+      `UPDATE "Registration" SET "deletedAt"=NULL, "deletedById"=NULL WHERE id='bin-old'`,
+    );
+  });
+  const result = await db.query<{ id: string }>(
+    `SELECT id FROM "Registration" WHERE email='bin@example.org' AND "deletedAt" IS NULL`,
+  );
+  assert.deepEqual(result.rows, [{ id: "bin-old" }]);
+  assert.equal(
+    (
+      await db.query(
+        `SELECT 1 FROM "ConsentRecord" WHERE "registrationId" IN ('bin-old','bin-new')`,
+      )
+    ).rows.length,
+    2,
+  );
+});
+
+test("a failed replacement rolls back the entire bin swap", async () => {
+  await assert.rejects(
+    db.transaction(async (tx) => {
+      await tx.exec(
+        `UPDATE "Registration" SET "deletedAt"=NOW() WHERE id='bin-old'`,
+      );
+      await tx.exec(
+        `UPDATE "Registration" SET "deletedAt"=NULL WHERE id='bin-new'`,
+      );
+      throw new Error("Simulated failure before audit commit");
+    }),
+  );
+  const result = await db.query<{ id: string }>(
+    `SELECT id FROM "Registration" WHERE email='bin@example.org' AND "deletedAt" IS NULL`,
+  );
+  assert.deepEqual(result.rows, [{ id: "bin-old" }]);
+});
+
 test("invalid consent and GPA are rejected by database constraints", async () => {
   await assert.rejects(
     db.exec(

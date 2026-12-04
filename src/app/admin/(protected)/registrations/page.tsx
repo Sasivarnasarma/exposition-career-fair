@@ -29,6 +29,7 @@ export const instant = false;
 type SearchParams = Record<string, string | string[] | undefined>;
 const filterKeys = [
   "eventId",
+  "status",
   "q",
   "institution",
   "faculty",
@@ -102,9 +103,21 @@ async function Candidates({
   const requestHeaders = await headers();
   const [data, options] = await Promise.all([
     getCandidateList(requestHeaders, filters),
-    getCandidateOptions(requestHeaders),
+    getCandidateOptions(requestHeaders, filters.status),
   ]);
   const query = new URLSearchParams();
+  const inBin = filters.status === "bin";
+  const clearQuery = new URLSearchParams();
+  if (filters.eventId) clearQuery.set("eventId", filters.eventId);
+  if (inBin) clearQuery.set("status", "bin");
+  const clearHref =
+    "/admin/registrations" + (clearQuery.size ? "?" + clearQuery : "");
+  const tabHref = (bin: boolean) => {
+    const params = new URLSearchParams();
+    if (filters.eventId) params.set("eventId", filters.eventId);
+    if (bin) params.set("status", "bin");
+    return "/admin/registrations" + (params.size ? "?" + params : "");
+  };
   for (const key of filterKeys) {
     const value = filters[key];
     if (value) query.set(key, value);
@@ -119,7 +132,7 @@ async function Candidates({
   const allQuery = new URLSearchParams({ scope: "all" });
   if (filters.eventId) allQuery.set("eventId", filters.eventId);
   const filtered = filterKeys.some(
-    (key) => key !== "eventId" && Boolean(filters[key]),
+    (key) => key !== "eventId" && key !== "status" && Boolean(filters[key]),
   );
   const formatDate = (value: string) =>
     new Intl.DateTimeFormat("en-GB", {
@@ -133,7 +146,7 @@ async function Candidates({
   const ids = (values: { id: string; label: string }[]) =>
     values.map(({ id, label }) => ({ value: id, label }));
   const activeFilters = filterKeys.filter(
-    (key) => key !== "eventId" && Boolean(filters[key]),
+    (key) => key !== "eventId" && key !== "status" && Boolean(filters[key]),
   );
   const filterLabels: Record<string, string> = {
     q: "Search",
@@ -157,11 +170,12 @@ async function Candidates({
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Candidates
+            {inBin ? "Registration bin" : "Candidates"}
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
-            Search registrations, review candidate details and export the
-            records you need.
+            {inBin
+              ? "Review deleted registrations and restore them when needed. Open a record to compare it with any newer registration."
+              : "Search registrations, review candidate details and export the records you need."}
           </p>
         </div>
         <div className="flex items-center gap-3 rounded-2xl border border-primary/20 bg-primary/5 px-5 py-3">
@@ -171,17 +185,40 @@ async function Candidates({
               {data.total.toLocaleString("en")}
             </p>
             <p className="text-xs text-muted-foreground">
-              {filtered ? "Matching candidates" : "Event registrations"}
+              {inBin
+                ? "Registrations in bin"
+                : filtered
+                  ? "Matching candidates"
+                  : "Event registrations"}
             </p>
           </div>
         </div>
       </div>
+      <nav aria-label="Registration views" className="flex flex-wrap gap-3">
+        <Link
+          href={tabHref(false)}
+          aria-current={!inBin ? "page" : undefined}
+          className={buttonVariants({
+            variant: !inBin ? "default" : "outline",
+          })}
+        >
+          Active registrations
+        </Link>
+        <Link
+          href={tabHref(true)}
+          aria-current={inBin ? "page" : undefined}
+          className={buttonVariants({ variant: inBin ? "default" : "outline" })}
+        >
+          Bin
+        </Link>
+      </nav>
       <form
         key={query.toString()}
         action="/admin/registrations"
         method="get"
         className="rounded-2xl border border-border bg-card p-5 sm:p-6"
       >
+        {inBin && <input type="hidden" name="status" value="bin" />}
         <div className="grid items-end gap-4 md:grid-cols-[minmax(0,1fr)_minmax(12rem,0.45fr)_auto]">
           <label className="grid gap-3 text-xs font-medium text-muted-foreground">
             Search candidates
@@ -277,11 +314,7 @@ async function Candidates({
             />
             <div className="flex items-end">
               <Link
-                href={
-                  filters.eventId
-                    ? `/admin/registrations?eventId=${encodeURIComponent(filters.eventId)}`
-                    : "/admin/registrations"
-                }
+                href={clearHref}
                 className={buttonVariants({
                   variant: "ghost",
                   className: "w-full",
@@ -328,18 +361,20 @@ async function Candidates({
           })}
         </nav>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-xs leading-5 text-muted-foreground">
-          Exports include sensitive candidate details.
-          <br />
-          Store securely and follow the event retention policy.
-        </p>
-        <CandidateExports
-          filteredUrl={`/api/admin/registrations/export?${exportQuery}`}
-          allUrl={`/api/admin/registrations/export?${allQuery}`}
-          count={data.total}
-        />
-      </div>
+      {!inBin && (
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-xs leading-5 text-muted-foreground">
+            Exports include sensitive candidate details.
+            <br />
+            Store securely and follow the event retention policy.
+          </p>
+          <CandidateExports
+            filteredUrl={`/api/admin/registrations/export?${exportQuery}`}
+            allUrl={`/api/admin/registrations/export?${allQuery}`}
+            count={data.total}
+          />
+        </div>
+      )}
       <div className="overflow-hidden rounded-3xl border border-border bg-card">
         {data.rows.length > 0 ? (
           <>
@@ -506,20 +541,20 @@ async function Candidates({
             <h2 className="mt-5 text-xl font-semibold">
               {filtered
                 ? "No candidates match these filters"
-                : "No registrations yet"}
+                : inBin
+                  ? "The bin is empty"
+                  : "No registrations yet"}
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground">
               {filtered
                 ? "Try a broader search or clear some filters to see more candidates."
-                : "Registrations for this event will appear here after candidates submit their details. You can choose another event above."}
+                : inBin
+                  ? "Registrations moved to the bin will appear here. Active registrations are available in the other view."
+                  : "Registrations for this event will appear here after candidates submit their details. You can choose another event above."}
             </p>
             {filtered && (
               <Link
-                href={
-                  filters.eventId
-                    ? `/admin/registrations?eventId=${encodeURIComponent(filters.eventId)}`
-                    : "/admin/registrations"
-                }
+                href={clearHref}
                 className={buttonVariants({
                   variant: "outline",
                   className: "mt-6",

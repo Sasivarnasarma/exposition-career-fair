@@ -235,6 +235,8 @@ model Registration {
   referralSourceId          String
   referralOther             String?
   emailVerifiedAt           DateTime?                 @db.Timestamptz(3)
+  deletedAt                 DateTime?                 @db.Timestamptz(3)
+  deletedById               String?
   // Request retries match the same business payload, excluding challenge tokens.
   idempotencyKey            String
   requestHash               String
@@ -254,7 +256,9 @@ model Registration {
   verificationTokens        CandidateVerification[]
   emailJobs                 EmailJob[]
 
-  @@unique([eventId, email])
+  // Active email uniqueness is enforced by a partial unique index in SQL.
+  @@index([eventId, email])
+  @@index([eventId, deletedAt, createdAt])
   @@unique([eventId, idempotencyKey])
   @@index([eventId, createdAt])
   @@index([institutionId, academicYearId])
@@ -297,6 +301,7 @@ model CandidateVerification {
   tokenHash      String       @unique
   expiresAt      DateTime     @db.Timestamptz(3)
   consumedAt     DateTime?    @db.Timestamptz(3)
+  revokedAt      DateTime?    @db.Timestamptz(3)
   createdAt      DateTime     @default(now()) @db.Timestamptz(3)
   registration   Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
 

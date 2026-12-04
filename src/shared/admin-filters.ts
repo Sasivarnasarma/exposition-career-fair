@@ -7,6 +7,7 @@ const optionalText = (max: number) =>
   );
 export const adminFiltersSchema = z.object({
   eventId: optionalText(120),
+  status: z.enum(["active", "bin"]).optional(),
   q: optionalText(120),
   institution: optionalText(200),
   faculty: optionalText(200),

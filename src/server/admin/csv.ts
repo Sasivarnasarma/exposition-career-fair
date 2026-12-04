@@ -150,6 +150,12 @@ export function exportFilters(params: URLSearchParams): {
     );
   }
   const scope = scopes[0] as "all" | "filtered";
+  if (filters.status === "bin")
+    throw new AppError(
+      "INVALID_REQUEST",
+      400,
+      "Registrations in the bin cannot be exported. Restore the record first.",
+    );
   return {
     scope,
     filters: scope === "all" ? { eventId: filters.eventId, page: 1 } : filters,
