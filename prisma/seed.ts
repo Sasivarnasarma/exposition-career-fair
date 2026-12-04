@@ -65,6 +65,10 @@ async function seed() {
           data: formOptions,
         });
         await tx.formOption.updateMany({
+          where: { id: "referral-other", sortOrder: 6 },
+          data: { sortOrder: 7 },
+        });
+        await tx.formOption.updateMany({
           where: { id: "year-other", label: "Other / Recently Graduated" },
           data: { label: "Other academic status" },
         });

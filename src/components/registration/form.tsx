@@ -1,5 +1,6 @@
 "use client";
 import { queueRegistrationCelebration } from "./celebration";
+import { Collaboration } from "@/components/landing/collaboration";
 import { saveDraft } from "./draft-storage";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -408,15 +409,18 @@ export function RegistrationForm({
       tabIndex={-1}
       className="site-container py-12 sm:py-20"
     >
-      <div className="mb-10 max-w-2xl">
-        <p className="eyebrow">Exposition Career Fair {options.year}</p>
-        <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">
-          Start your next conversation.
-        </h1>
-        <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
-          Tell us about yourself and the opportunities you&apos;re looking for.
-          Four steps to start a new conversation.
-        </p>
+      <div className="mb-10 grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
+        <div className="max-w-2xl">
+          <p className="eyebrow">Exposition Career Fair {options.year}</p>
+          <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">
+            Start your next conversation.
+          </h1>
+          <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
+            Tell us about yourself and the opportunities you&apos;re looking
+            for. Four steps to start a new conversation.
+          </p>
+        </div>
+        <Collaboration compact />
       </div>
       <div className="grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)] xl:gap-12">
         <aside className="space-y-7 lg:sticky lg:top-8">

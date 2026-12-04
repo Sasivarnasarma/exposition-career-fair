@@ -22,6 +22,7 @@ import { RegistrationLink } from "@/components/landing/registration-link";
 import { Reveal } from "@/components/landing/reveal";
 import { site } from "@/config/site";
 import { KeyboardSurprise } from "@/components/landing/keyboard-surprise";
+import { Collaboration } from "@/components/landing/collaboration";
 
 export const metadata: Metadata = publicPageMetadata(
   "/",
@@ -82,12 +83,12 @@ export default function Home() {
               id="fair-gallery"
               className="hero-enter hero-enter-2 relative min-w-0 scroll-mt-8 sm:pl-6"
             >
-              <figure className="group relative overflow-hidden rounded-[1.5rem] border border-border bg-card">
+              <figure className="group relative overflow-hidden rounded-3xl border border-border bg-card">
                 <div className="relative aspect-[1/1.1] overflow-hidden sm:aspect-[1.1/1] lg:aspect-[1/1.08]">
                   <EventSlideshow />
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/5"
+                    className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-black/5"
                   />
                 </div>
                 <figcaption className="pointer-events-none absolute right-5 bottom-16 left-5 text-white sm:right-7 sm:bottom-10 sm:left-[43%]">
@@ -100,7 +101,7 @@ export default function Home() {
                 </figcaption>
               </figure>
               <div className="mt-5 flex items-start gap-5">
-                <div className="relative z-10 -mt-14 -ml-1 w-[38%] shrink-0 sm:-ml-6 sm:w-[42%]">
+                <div className="relative z-10 -mt-14 -ml-1 w-[38%] shrink-0 sm:-mt-28 sm:-ml-6 sm:w-[42%] md:-mt-36 lg:-mt-44">
                   <NextPhotoPreview />
                 </div>
                 <p className="min-w-0 flex-1 text-xs leading-5 text-muted-foreground">
@@ -112,6 +113,7 @@ export default function Home() {
         </div>
         <Partnerships className="grid lg:hidden" />
       </section>
+      <Collaboration />
       <section
         id="previous-fair"
         aria-labelledby="previous-heading"

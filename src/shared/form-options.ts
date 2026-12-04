@@ -118,6 +118,7 @@ export const formOptions = [
     ["referral-clubs", "University Societies or Clubs"],
     ["referral-academic", "Lecturers / Academic Staff"],
     ["referral-previous", "Previous Exposition Participants"],
+    ["referral-ieee", "IEEE Sri Lanka"],
     ["referral-other", "Other"],
   ].map(([id, label], sortOrder) => ({
     id,

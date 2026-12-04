@@ -123,7 +123,7 @@ test("seed catalog has stable unique IDs and expected option coverage", () => {
   assert.equal(formOptions.filter((o) => o.kind === "ACADEMIC_YEAR").length, 6);
   assert.equal(
     formOptions.filter((o) => o.kind === "REFERRAL_SOURCE").length,
-    7,
+    8,
   );
   const positions = careerCategories.flatMap((c) =>
     c.positions.map(([id]) => id),
