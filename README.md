@@ -45,6 +45,7 @@ The protected workspace helps authorised organisers prepare for the event:
 - Keep an audit record of deletion, restoration and conflict decisions; permanent deletion is restricted to the super administrator.
 - Export filtered or event-wide CSV files.
 - Review invitation and email-delivery status.
+- Review the read-only activity log as a super administrator, with date, administrator, action and event filters, pagination and safe record details.
 - Work with mobile card views, desktop tables and pagination.
 
 Candidate details cannot be edited. Lifecycle actions are checked on the server, and bin records are excluded from active lists, dashboard totals and exports.

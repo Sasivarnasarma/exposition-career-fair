@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, UsersRound, ShieldCheck } from "lucide-react";
+import {
+  LayoutDashboard,
+  UsersRound,
+  ShieldCheck,
+  History,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function WorkspaceNav({ superAdmin }: { superAdmin: boolean }) {
@@ -11,7 +16,10 @@ export function WorkspaceNav({ superAdmin }: { superAdmin: boolean }) {
     { href: "/admin", label: "Overview", icon: LayoutDashboard },
     { href: "/admin/registrations", label: "Candidates", icon: UsersRound },
     ...(superAdmin
-      ? [{ href: "/admin/admins", label: "Team access", icon: ShieldCheck }]
+      ? [
+          { href: "/admin/admins", label: "Team access", icon: ShieldCheck },
+          { href: "/admin/activity", label: "Activity log", icon: History },
+        ]
       : []),
   ];
   return (

@@ -4,6 +4,7 @@ export type AdminPermission =
   | "registrations:export"
   | "registrations:manage"
   | "registrations:purge"
+  | "audit:read"
   | "admins:manage";
 export function canAdmin(
   profile: { active: boolean; role: string } | null | undefined,
@@ -17,8 +18,11 @@ export function canAdmin(
     "registrations:manage",
   ];
   if (profile.role === "SUPER_ADMIN")
-    return [...common, "admins:manage", "registrations:purge"].includes(
-      permission,
-    );
+    return [
+      ...common,
+      "admins:manage",
+      "registrations:purge",
+      "audit:read",
+    ].includes(permission);
   return profile.role === "ADMIN" && common.includes(permission);
 }
