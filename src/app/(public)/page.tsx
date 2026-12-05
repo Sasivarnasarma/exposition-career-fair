@@ -119,8 +119,8 @@ export default function Home() {
         aria-labelledby="previous-heading"
         className="site-container scroll-mt-8 border-y border-border py-10 sm:py-12"
       >
-        <div className="grid gap-8 sm:grid-cols-[1.25fr_1fr_1fr] sm:items-center sm:gap-10">
-          <div>
+        <div className="grid gap-8 sm:grid-cols-2 sm:items-center md:grid-cols-[1.25fr_1fr_1fr] md:gap-10">
+          <div className="sm:col-span-2 md:col-span-1">
             <p className="text-sm text-primary">
               The previous Exposition event
             </p>
@@ -247,7 +247,7 @@ export default function Home() {
             <RegistrationLink />
             <a
               href={site.mainWebsite}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm text-muted-foreground hover:text-primary"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm text-muted-foreground hover:text-primary max-sm:self-center"
             >
               Discover Exposition{" "}
               <ArrowUpRight aria-hidden className="size-4" />
