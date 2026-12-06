@@ -29,7 +29,10 @@ export function WorkspaceNav({ superAdmin }: { superAdmin: boolean }) {
     >
       {links.map(({ href, label, icon: Icon }) => {
         const active =
-          href === "/admin" ? pathname === href : pathname.startsWith(href);
+          href === "/admin"
+            ? pathname === href
+            : pathname.startsWith(href) ||
+              (href === "/admin/registrations" && pathname === "/admin/sheets");
         return (
           <Link
             key={href}

@@ -7,6 +7,7 @@ import { AppError } from "../http/errors";
 import { lockAdminLifecycle } from "./lifecycle-lock";
 import { lockRegistrationEmail } from "../registrations/lifecycle-lock";
 import { candidateDetailSelect } from "./candidates";
+import { queueSheetSync } from "../sheets/queue";
 
 export const registrationLifecycleSchema = z
   .object({
@@ -45,10 +46,11 @@ async function trashRecord(
   actorId: string,
 ) {
   const now = new Date();
-  await tx.registration.update({
+  const registration = await tx.registration.update({
     where: { id },
     data: { deletedAt: now, deletedById: actorId },
   });
+  await queueSheetSync(tx, id, registration.eventId);
   await tx.candidateVerification.updateMany({
     where: { registrationId: id, revokedAt: null },
     data: { revokedAt: now },
@@ -151,6 +153,7 @@ export async function changeRegistrationState(
             "This registration is active. Refresh the record before continuing.",
           );
         if (data.action === "purge") {
+          await queueSheetSync(tx, id, record.eventId);
           await tx.registration.delete({ where: { id } });
           await audit("REGISTRATION_PERMANENTLY_DELETED");
           return { success: true, state: "purged" as const };
@@ -203,6 +206,7 @@ export async function changeRegistrationState(
           where: { id },
           data: { deletedAt: null, deletedById: null },
         });
+        await queueSheetSync(tx, id, record.eventId);
         await audit(
           data.action === "replace"
             ? "REGISTRATION_RESTORED_REPLACING_ACTIVE"

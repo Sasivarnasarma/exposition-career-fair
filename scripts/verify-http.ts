@@ -397,6 +397,7 @@ async function main() {
     await db.auditEvent.deleteMany({
       where: { OR: [{ actorId: { in: users } }, { targetId: scope }] },
     });
+    await db.sheetSyncJob.deleteMany({ where: { eventId: scope } });
     await db.registration.deleteMany({ where: { eventId: scope } });
     await db.eventEdition.deleteMany({ where: { id: scope } });
     await db.user.deleteMany({ where: { id: { in: users } } });

@@ -330,6 +330,7 @@ async function verify() {
             where: { id: { in: invitationIds } },
           });
           if (eventCreated) {
+            await tx.sheetSyncJob.deleteMany({ where: { eventId } });
             await tx.registration.deleteMany({ where: { eventId } });
             await tx.eventEdition.delete({ where: { id: eventId } });
           }

@@ -5,6 +5,7 @@ import { getDatabase } from "../db";
 import { AppError } from "../http/errors";
 import { registrationDataSchema } from "../../shared/registration-data";
 import { lockRegistrationEmail } from "./lifecycle-lock";
+import { queueSheetSync } from "../sheets/queue";
 
 // Internal persistence layer only. The public endpoint must verify origin,
 // rate limits and Turnstile before calling this function (later phases).
@@ -218,6 +219,7 @@ export async function persistRegistration(
             dedupeKey: `registration-confirmation:${id}`,
           },
         });
+        await queueSheetSync(tx, id, eventId);
         return { reference, replay: false };
       },
       { timeout: 20000, maxWait: 10000 },

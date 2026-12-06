@@ -10,6 +10,7 @@ import {
 import { queueEmail } from "./queue";
 import { emailAppOrigin, emailSender } from "./config";
 import { encryptEmailPayload } from "./crypto";
+import { queueSheetSync } from "../sheets/queue";
 export async function consumeCandidateToken(token: string) {
   if (!candidateTokenValid(token))
     throw new AppError(
@@ -70,6 +71,7 @@ export async function consumeCandidateToken(token: string) {
         },
         data: { emailVerifiedAt: now },
       });
+      if (updated.count) await queueSheetSync(tx, active.id, active.eventId);
       await tx.emailJob.updateMany({
         where: {
           registrationId: value.registrationId,

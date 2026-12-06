@@ -19,6 +19,10 @@ import {
 } from "lucide-react";
 import { getCandidateDetail } from "@/server/admin/candidates";
 import { RegistrationActions } from "@/components/admin/registration-actions";
+import { getDatabase } from "@/server/db";
+import { sheetStateLabel } from "@/shared/sheets";
+import { sheetConfiguration } from "@/server/sheets/admin";
+import { SheetsControls } from "@/components/admin/sheets-controls";
 
 export const metadata: Metadata = { title: "Registration details" };
 export const instant = false;
@@ -125,6 +129,10 @@ async function Registration({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const candidate = await getCandidateDetail(await headers(), id);
   if (!candidate) notFound();
+  const sheetSync = await getDatabase().sheetSyncJob.findUnique({
+    where: { registrationId: id },
+    select: { state: true, syncedAt: true },
+  });
   return (
     <section className="space-y-7">
       <Link
@@ -152,6 +160,26 @@ async function Registration({ params }: { params: Promise<{ id: string }> }) {
           {candidate.deletedAt ? "In the bin" : "Candidate record"}
         </span>
       </div>
+      <section className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-border bg-card p-5">
+        <div>
+          <h2 className="text-sm font-semibold">Google Sheets</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {sheetStateLabel(sheetSync?.state || "")}
+            {sheetSync?.syncedAt
+              ? ` · Last synced ${dateTime(sheetSync.syncedAt.toISOString())} (Sri Lanka time)`
+              : ""}
+          </p>
+          <Link
+            href={`/admin/sheets?eventId=${encodeURIComponent(candidate.event.id)}`}
+            className="mt-2 inline-flex min-h-11 items-center text-sm text-primary"
+          >
+            View sync status
+          </Link>
+        </div>
+        {sheetSync?.state === "FAILED" && (
+          <SheetsControls id={id} disabled={sheetConfiguration() !== "ready"} />
+        )}
+      </section>
       <RegistrationActions
         id={candidate.id}
         reference={candidate.reference}

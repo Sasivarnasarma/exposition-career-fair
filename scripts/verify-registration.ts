@@ -237,6 +237,7 @@ async function main() {
     try {
       if (created)
         await db.$transaction(async (tx) => {
+          await tx.sheetSyncJob.deleteMany({ where: { eventId } });
           await tx.registration.deleteMany({ where: { eventId } });
           await tx.eventEdition.delete({ where: { id: eventId } });
         });

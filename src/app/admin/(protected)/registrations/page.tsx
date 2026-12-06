@@ -167,6 +167,12 @@ async function Candidates({
   );
   return (
     <section className="space-y-7">
+      <Link
+        href={`/admin/sheets?eventId=${encodeURIComponent(filters.eventId || process.env.REGISTRATION_EVENT_ID || "issue-22-2027")}`}
+        className="inline-flex min-h-11 items-center text-sm text-primary"
+      >
+        Google Sheets sync
+      </Link>
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">

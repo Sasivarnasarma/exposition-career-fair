@@ -256,10 +256,10 @@ model Registration {
   verificationTokens        CandidateVerification[]
   emailJobs                 EmailJob[]
 
+  @@unique([eventId, idempotencyKey])
   // Active email uniqueness is enforced by a partial unique index in SQL.
   @@index([eventId, email])
   @@index([eventId, deletedAt, createdAt])
-  @@unique([eventId, idempotencyKey])
   @@index([eventId, createdAt])
   @@index([institutionId, academicYearId])
 }
@@ -338,4 +338,23 @@ model RateLimitBucket {
   resetsAt DateTime @db.Timestamptz(3)
 
   @@index([resetsAt])
+}
+
+// Intentionally independent of Registration: deletion work survives a purge.
+model SheetSyncJob {
+  registrationId String    @id
+  eventId        String
+  revision       Int       @default(1)
+  state          String    @default("PENDING")
+  attempts       Int       @default(0)
+  availableAt    DateTime  @default(now()) @db.Timestamptz(3)
+  lockedAt       DateTime? @db.Timestamptz(3)
+  leaseToken     String?
+  syncedAt       DateTime? @db.Timestamptz(3)
+  lastErrorCode  String?
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([state, availableAt])
+  @@index([eventId, state])
 }

@@ -26,6 +26,8 @@
     "auth:verify": "node --conditions=react-server --import tsx scripts/verify-auth.ts",
     "registration:verify": "node --conditions=react-server --import tsx scripts/verify-registration.ts",
     "email:work": "node --conditions=react-server --import tsx scripts/work-emails.ts",
+    "sheets:work": "node --conditions=react-server --import tsx scripts/work-sheets.ts",
+    "sheets:verify": "node --conditions=react-server --import tsx scripts/verify-sheets.ts",
     "email:preview": "node --import tsx scripts/preview-emails.ts",
     "email:test": "node --conditions=react-server --import tsx scripts/test-email.ts",
     "assets:report": "node --import tsx scripts/report-assets.ts",

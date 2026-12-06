@@ -194,6 +194,7 @@ async function verify() {
       // Only dispose records belonging to this invocation's unique test event/key.
       if (createdEvent)
         await db.$transaction(async (tx) => {
+          await tx.sheetSyncJob.deleteMany({ where: { eventId } });
           await tx.registration.deleteMany({ where: { eventId } });
           await tx.degreeProgramme.deleteMany({ where: { id: eventId } });
           await tx.faculty.deleteMany({ where: { id: eventId } });

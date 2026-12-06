@@ -39,7 +39,9 @@ function registrationAction(action: string) {
 function targetKind(action: string) {
   return registrationAction(action)
     ? "registration"
-    : exportActions.includes(action)
+    : [...exportActions, "REGISTRATIONS_SHEETS_BACKFILL_REQUESTED"].includes(
+          action,
+        )
       ? "event"
       : administratorActions.includes(action)
         ? "administrator"
@@ -257,6 +259,16 @@ export function safeAuditContext(
       label: "Administrator attribution",
       value:
         "The recorded administrator is the inviter, not the person who accepted the invitation.",
+    });
+  if (
+    action === "REGISTRATIONS_SHEETS_BACKFILL_REQUESTED" &&
+    typeof data.count === "number" &&
+    Number.isSafeInteger(data.count) &&
+    data.count >= 0
+  )
+    context.push({
+      label: "Queued records",
+      value: data.count.toLocaleString("en"),
     });
   return context;
 }

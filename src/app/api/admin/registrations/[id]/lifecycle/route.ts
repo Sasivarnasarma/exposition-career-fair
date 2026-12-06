@@ -7,6 +7,8 @@ import {
 import { AppError, errorResponse } from "@/server/http/errors";
 import { assertTrustedOrigin, readBoundedJson } from "@/server/http/request";
 import { consumeRateLimit, rateLimitKey } from "@/server/security/rate-limit";
+import { dispatchSheetsAfterResponse } from "@/server/sheets/after-response";
+export const maxDuration = 60;
 
 type Context = { params: Promise<{ id: string }> };
 export async function GET(request: Request, context: Context) {
@@ -34,14 +36,20 @@ export async function POST(request: Request, context: Context) {
         429,
         "Too many registration changes. Please try again later.",
       );
-    return Response.json(
-      await changeRegistrationState(
-        request.headers,
-        (await context.params).id,
-        await readBoundedJson(request, 2048),
-      ),
-      { headers: { "Cache-Control": "private, no-store" } },
-    );
+    const id = (await context.params).id;
+    const input = await readBoundedJson(request, 2048);
+    const result = await changeRegistrationState(request.headers, id, input);
+    const replacedId =
+      typeof input === "object" &&
+      input &&
+      "expectedActiveId" in input &&
+      typeof input.expectedActiveId === "string"
+        ? input.expectedActiveId
+        : null;
+    dispatchSheetsAfterResponse({ ids: replacedId ? [id, replacedId] : [id] });
+    return Response.json(result, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
   } catch (error) {
     return errorResponse(error);
   }

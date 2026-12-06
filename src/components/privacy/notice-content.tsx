@@ -20,7 +20,7 @@ const sections = [
   ],
   [
     "Service providers",
-    "The site is hosted using Vercel. PostgreSQL records are stored through Supabase. Resend processes transactional email. Cloudflare Turnstile helps protect registration, login and email-request endpoints from abuse. These services may process information outside Sri Lanka under their service arrangements. We do not sell candidate data.",
+    "The site is hosted using Vercel. PostgreSQL records are stored through Supabase. Resend processes transactional email. Cloudflare Turnstile helps protect registration, login and email-request endpoints from abuse. The organising team may maintain a restricted Google Sheets copy using Google Apps Script for the same event administration purposes. Only authorised organisers may access it. These services may process information outside Sri Lanka under their service arrangements. We do not sell candidate data.",
   ],
   [
     "Security and browser storage",
@@ -28,7 +28,7 @@ const sections = [
   ],
   [
     "Retention and deletion",
-    `Candidate data is retained for ${privacy.retentionDaysAfterEvent} days after Industrial Week, then deleted or anonymised. The organising team must include associated consent, verification and pending email records and organiser exports in this process. Provider backups may retain copies until normal expiry. Minimal administrative audit records may remain to document authorised actions. The final event date will be announced separately.`,
+    `Candidate data is retained for ${privacy.retentionDaysAfterEvent} days after Industrial Week, then deleted or anonymised. The organising team must include associated consent, verification and pending email records, Google Sheets copies and organiser exports in this process. Provider backups and spreadsheet version history may retain copies until normal expiry. Minimal administrative audit records may remain to document authorised actions. The final event date will be announced separately.`,
   ],
   [
     "Your requests and choices",

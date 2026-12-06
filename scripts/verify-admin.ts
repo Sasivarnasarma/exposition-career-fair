@@ -458,6 +458,9 @@ async function main() {
     await db.adminInvitation.deleteMany({
       where: { invitedById: { in: userIds } },
     });
+    await db.sheetSyncJob.deleteMany({
+      where: { eventId: { in: [eventId, otherEvent] } },
+    });
     await db.registration.deleteMany({
       where: { eventId: { in: [eventId, otherEvent] } },
     });
