@@ -166,6 +166,10 @@ Submission requires an enabled site flag in `src/config/site.ts`, an open databa
 - Signed receipt cookies are HTTP-only, secure in production and expire after 15 minutes.
 - Candidate retention is **90 days after the event**. The organising team must carry out deletion and manage exports and provider backups; no automatic retention deletion is currently configured.
 
+## Google Sheets sync
+
+Google Sheets mirroring is optional and disabled by default. It uses signed Apps Script requests and a durable database queue. New registrations, verification and deletion/restoration changes sync one way; Google Sheets edits do not update the app. See the [Google Sheets setup and recovery guide](integrations/google-sheets/README.md). Admins can review delivery status and retry failed jobs; only the super administrator can import existing event registrations. The private sheet and any downloads follow the event retention policy.
+
 ## Email delivery
 
 Registration data, consent and confirmation-email work are saved in one transaction. The request schedules an immediate delivery attempt after returning its response, so temporary email failures do not undo a saved registration.
