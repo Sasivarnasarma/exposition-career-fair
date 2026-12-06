@@ -5,6 +5,7 @@ import { dispatchSheetsAfterResponse } from "@/server/sheets/after-response";
 import { assertTrustedOrigin, readBoundedJson } from "@/server/http/request";
 import { AppError, errorResponse } from "@/server/http/errors";
 import { consumeRateLimit, rateLimitKey } from "@/server/security/rate-limit";
+import { deliverSheetNow } from "@/server/sheets/immediate";
 export const maxDuration = 60;
 export async function POST(request: Request) {
   try {
@@ -28,10 +29,17 @@ export async function POST(request: Request) {
       request.headers,
       await readBoundedJson(request, 2048),
     );
-    dispatchSheetsAfterResponse();
-    return Response.json(result, {
-      headers: { "Cache-Control": "private, no-store" },
-    });
+    const delivery =
+      "syncId" in result && result.syncId && result.revision
+        ? await deliverSheetNow(result.syncId, result.revision!)
+        : null;
+    if (!delivery) dispatchSheetsAfterResponse();
+    return Response.json(
+      { ...result, ...delivery },
+      {
+        headers: { "Cache-Control": "private, no-store" },
+      },
+    );
   } catch (error) {
     return errorResponse(error);
   }

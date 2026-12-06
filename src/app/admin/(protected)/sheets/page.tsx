@@ -62,6 +62,11 @@ async function SheetStatus({
           Changes made in Google Sheets do not update the app. Status shows the
           latest queued revision.
         </p>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
+          New registrations attempt delivery immediately. Imported records wait
+          in the queue; automatic recovery runs daily on the deployed site. Use
+          Sync now on a record to send it immediately and wait for confirmation.
+        </p>
       </div>
       {data.configuration !== "ready" && (
         <p
@@ -138,6 +143,16 @@ async function SheetStatus({
             className="flex flex-wrap items-start justify-between gap-5 p-5"
           >
             <div className="min-w-0 space-y-2">
+              {row.fullName && (
+                <p className="text-sm font-semibold break-words">
+                  {row.fullName}
+                </p>
+              )}
+              {row.email && (
+                <p className="text-sm break-all text-muted-foreground">
+                  {row.email}
+                </p>
+              )}
               <p className="text-sm font-medium break-all">
                 {row.exists ? (
                   <Link
@@ -151,7 +166,8 @@ async function SheetStatus({
                 )}
               </p>
               <p className="text-sm">
-                {sheetStateLabel(row.state)} · {row.attempts} attempts
+                {sheetStateLabel(row.state)} · Revision {row.revision} ·{" "}
+                {row.attempts} {row.attempts === 1 ? "attempt" : "attempts"}
               </p>
               <p className="text-xs leading-6 text-muted-foreground">
                 Last successful sync:{" "}
@@ -168,13 +184,24 @@ async function SheetStatus({
                   {row.errorCode}
                 </p>
               )}
+              {row.state === "PENDING" && (
+                <p className="max-w-xl text-xs leading-6 text-muted-foreground">
+                  Eligible for delivery from{" "}
+                  {new Intl.DateTimeFormat("en-GB", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                    timeZone: "Asia/Colombo",
+                  }).format(new Date(row.availableAt))}{" "}
+                  (Sri Lanka time). Waiting for a worker or Sync now.
+                </p>
+              )}
             </div>
-            {row.state === "FAILED" && (
-              <SheetsControls
-                id={row.id}
-                disabled={data.configuration !== "ready"}
-              />
-            )}
+            <SheetsControls
+              id={row.id}
+              disabled={
+                data.configuration !== "ready" || row.state === "PROCESSING"
+              }
+            />
           </li>
         ))}
         {!data.rows.length && (

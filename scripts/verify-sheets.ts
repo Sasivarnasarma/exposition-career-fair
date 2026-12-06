@@ -16,6 +16,7 @@ import { requireAdmin } from "../src/server/auth/permissions";
 import { POST as sheetRoute } from "../src/app/api/admin/sheets/route";
 import { rateLimitKey } from "../src/server/security/rate-limit";
 import type { SheetMessage } from "../src/server/sheets/transport";
+import { deliverSheetNow } from "../src/server/sheets/immediate";
 
 let step = "setup";
 async function verify() {
@@ -259,6 +260,31 @@ async function verify() {
         })
       ).state,
       "PENDING",
+    );
+    step = "immediate-delivery";
+    const immediate = await changeSheetSync(headers[1], {
+      action: "sync-now",
+      id,
+    });
+    assert.ok("syncId" in immediate && immediate.syncId && immediate.revision);
+    assert.equal(
+      (await deliverSheetNow(immediate.syncId, immediate.revision, transport))
+        .delivery,
+      "synced",
+    );
+    const attempt = await api({ action: "sync-now", id }, headers[1]);
+    assert.equal(attempt.status, 200);
+    assert.equal((await attempt.json()).delivery, "pending");
+    await db.sheetSyncJob.update({
+      where: { registrationId: id },
+      data: {
+        state: "PROCESSING",
+        lockedAt: new Date(),
+        leaseToken: "current-claim",
+      },
+    });
+    await assert.rejects(
+      changeSheetSync(headers[1], { action: "sync-now", id }),
     );
     await db.sheetSyncJob.update({
       where: { registrationId: id },

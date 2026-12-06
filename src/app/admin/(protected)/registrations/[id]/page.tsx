@@ -176,9 +176,13 @@ async function Registration({ params }: { params: Promise<{ id: string }> }) {
             View sync status
           </Link>
         </div>
-        {sheetSync?.state === "FAILED" && (
-          <SheetsControls id={id} disabled={sheetConfiguration() !== "ready"} />
-        )}
+        <SheetsControls
+          id={id}
+          disabled={
+            sheetConfiguration() !== "ready" ||
+            sheetSync?.state === "PROCESSING"
+          }
+        />
       </section>
       <RegistrationActions
         id={candidate.id}

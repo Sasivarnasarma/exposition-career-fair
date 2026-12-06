@@ -25,6 +25,7 @@ export const sheetListSchema = z
   .strict();
 export const sheetActionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("retry"), id: z.uuid() }).strict(),
+  z.object({ action: z.literal("sync-now"), id: z.uuid() }).strict(),
   z
     .object({
       action: z.literal("backfill"),
@@ -55,7 +56,7 @@ export async function getSheetSyncStatus(headers: Headers, input: unknown) {
         });
         const records = await tx.registration.findMany({
           where: { id: { in: rows.map((r) => r.registrationId) } },
-          select: { id: true, reference: true },
+          select: { id: true, reference: true, fullName: true, email: true },
         });
         return {
           total,
@@ -67,9 +68,16 @@ export async function getSheetSyncStatus(headers: Headers, input: unknown) {
               records.find((r) => r.id === row.registrationId)?.reference ||
               "Permanently deleted record",
             exists: records.some((r) => r.id === row.registrationId),
+            fullName:
+              records.find((r) => r.id === row.registrationId)?.fullName ||
+              null,
+            email:
+              records.find((r) => r.id === row.registrationId)?.email || null,
             state: row.state,
+            revision: row.revision,
             attempts: row.attempts,
             syncedAt: row.syncedAt?.toISOString() || null,
+            availableAt: row.availableAt.toISOString(),
             errorCode: row.lastErrorCode
               ? "Delivery needs another attempt. Check the script deployment and configuration."
               : null,
@@ -109,33 +117,59 @@ export async function changeSheetSync(headers: Headers, input: unknown) {
   );
   return getDatabase().$transaction(
     async (tx) => {
-      if (data.action === "retry") {
+      if (data.action === "retry" || data.action === "sync-now") {
+        // Use the same lock order as lifecycle changes: registration, then sync job.
+        await tx.$queryRaw`SELECT "id" FROM "Registration" WHERE "id"=${data.id} FOR UPDATE`;
+        const record = await tx.registration.findUnique({
+          where: { id: data.id },
+          select: { eventId: true },
+        });
         const job = await tx.sheetSyncJob.findUnique({
           where: { registrationId: data.id },
         });
-        if (!job)
+        if (!job && (!record || data.action === "retry"))
           throw new AppError(
             "INVALID_REQUEST",
             404,
             "This sync job was not found.",
           );
         // Do not interrupt an in-flight delivery, nor reset pending work's backoff repeatedly.
-        if (job.state !== "FAILED")
+        if (data.action === "retry" && job?.state !== "FAILED")
           throw new AppError(
             "CONFLICT",
             409,
             "Only failed jobs need a manual retry. Refresh the sync status.",
           );
-        await queueSheetSync(tx, data.id, job.eventId);
+        if (
+          job?.state === "PROCESSING" &&
+          job.lockedAt &&
+          job.lockedAt.getTime() > Date.now() - 120000
+        )
+          throw new AppError(
+            "CONFLICT",
+            409,
+            "This record is already syncing. Refresh its status in a moment.",
+          );
+        const eventId = record?.eventId || job!.eventId;
+        const queued = await queueSheetSync(tx, data.id, eventId);
         await tx.auditEvent.create({
           data: {
             actorId: actor.userId,
             targetId: data.id,
-            action: "REGISTRATION_SHEET_SYNC_RETRIED",
-            metadata: { eventId: job.eventId },
+            action:
+              data.action === "sync-now"
+                ? "REGISTRATION_SHEET_SYNC_REQUESTED"
+                : "REGISTRATION_SHEET_SYNC_RETRIED",
+            metadata: { eventId },
           },
         });
-        return { queued: 1, nextCursor: null };
+        return {
+          queued: 1,
+          nextCursor: null,
+          ...(data.action === "sync-now"
+            ? { syncId: data.id, revision: queued.revision }
+            : {}),
+        };
       }
       if (
         !(await tx.eventEdition.findUnique({

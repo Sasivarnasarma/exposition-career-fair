@@ -12,6 +12,8 @@ export const auditActions = {
   REGISTRATIONS_SHEETS_BACKFILL_REQUESTED:
     "Queued existing registrations for Google Sheets",
   REGISTRATION_SHEET_SYNC_RETRIED: "Retried a Google Sheets sync",
+  REGISTRATION_SHEET_SYNC_REQUESTED:
+    "Requested an immediate Google Sheets sync",
   REGISTRATION_DELETED: "Moved a registration to the bin",
   REGISTRATION_RESTORED: "Restored a registration",
   REGISTRATION_RESTORED_REPLACING_ACTIVE:

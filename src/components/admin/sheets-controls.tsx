@@ -35,7 +35,7 @@ export function SheetsControls({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(
             id
-              ? { action: "retry", id }
+              ? { action: "sync-now", id }
               : { action: "backfill", eventId, cursor },
           ),
           signal: AbortSignal.any([request.signal, AbortSignal.timeout(40000)]),
@@ -47,7 +47,23 @@ export function SheetsControls({
           );
         queued += result.queued;
         cursor = result.nextCursor || undefined;
-        setMessage(`${queued} records queued${cursor ? "; continuing…" : "."}`);
+        if (id) {
+          if (result.delivery === "synced")
+            setMessage("Synced to Google Sheets successfully.");
+          else if (result.delivery === "processing")
+            setMessage(
+              "This record is being synced. Refresh the status shortly.",
+            );
+          else {
+            setFailure(true);
+            setMessage(
+              "Google did not confirm the sync. The record remains queued for retry; check the deployment and configuration.",
+            );
+          }
+        } else
+          setMessage(
+            `${queued} records queued${cursor ? "; continuing…" : "."}`,
+          );
       } while (cursor);
       setConfirm(false);
       router.refresh();
@@ -86,9 +102,11 @@ export function SheetsControls({
             <RefreshCw aria-hidden className="size-4" />
           )}
           {busy
-            ? "Queueing…"
+            ? id
+              ? "Syncing…"
+              : "Queueing…"
             : id
-              ? "Retry sync"
+              ? "Sync now"
               : confirm
                 ? "Confirm event sync"
                 : "Sync existing registrations"}

@@ -7,6 +7,7 @@ import {
   UsersRound,
   ShieldCheck,
   History,
+  CloudUpload,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -18,21 +19,27 @@ export function WorkspaceNav({ superAdmin }: { superAdmin: boolean }) {
     ...(superAdmin
       ? [
           { href: "/admin/admins", label: "Team access", icon: ShieldCheck },
-          { href: "/admin/activity", label: "Activity log", icon: History },
+          { href: "/admin/activity", label: "Audit log", icon: History },
+          { href: "/admin/sheets", label: "Sheet sync", icon: CloudUpload },
         ]
       : []),
   ];
   return (
     <nav
       aria-label="Organiser workspace"
-      className="grid auto-cols-fr grid-flow-col gap-1 rounded-xl bg-card p-1 lg:flex lg:flex-col lg:gap-2 lg:rounded-none lg:bg-transparent lg:p-0"
+      className={cn(
+        "grid gap-1 rounded-xl bg-card p-1 lg:flex lg:flex-col lg:gap-2 lg:rounded-none lg:bg-transparent lg:p-0",
+        superAdmin ? "grid-cols-3 sm:grid-cols-5" : "grid-cols-2",
+      )}
     >
       {links.map(({ href, label, icon: Icon }) => {
         const active =
           href === "/admin"
             ? pathname === href
             : pathname.startsWith(href) ||
-              (href === "/admin/registrations" && pathname === "/admin/sheets");
+              (!superAdmin &&
+                href === "/admin/registrations" &&
+                pathname === "/admin/sheets");
         return (
           <Link
             key={href}

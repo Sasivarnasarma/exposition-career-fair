@@ -85,6 +85,14 @@ test("sheet management permissions and action bounds reject privilege escalation
     false,
   );
   assert.equal(
+    sheetActionSchema.safeParse({ action: "sync-now", id }).success,
+    true,
+  );
+  assert.equal(
+    sheetActionSchema.safeParse({ action: "sync-now", id, secret }).success,
+    false,
+  );
+  assert.equal(
     sheetActionSchema.safeParse({
       action: "backfill",
       eventId: "event",
