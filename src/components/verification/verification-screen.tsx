@@ -206,7 +206,7 @@ export function VerificationScreen() {
         </h1>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
           {verified
-            ? "The organising team can now recognise this address as verified for your registration."
+            ? "We’ve confirmed this email address for your registration."
             : "Verify the address used for your Industrial Week pre-registration. This confirms email ownership; it does not create a candidate account."}
         </p>
         <div

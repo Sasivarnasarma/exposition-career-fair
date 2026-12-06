@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 const sections = [
   [
     "Who handles your information",
-    `${site.organiser}, ${site.university}, organises the Exposition Industrial Week. The organising team manages candidate information for this event.`,
+    `${site.organiser}, ${site.university}, organises the Exposition Industrial Week. We manage candidate information for this event.`,
   ],
   [
     "What we collect",
@@ -20,7 +20,7 @@ const sections = [
   ],
   [
     "Service providers",
-    "The site is hosted using Vercel. PostgreSQL records are stored through Supabase. Resend processes transactional email. Cloudflare Turnstile helps protect registration, login and email-request endpoints from abuse. The organising team may maintain a restricted Google Sheets copy using Google Apps Script for the same event administration purposes. Only authorised organisers may access it. These services may process information outside Sri Lanka under their service arrangements. We do not sell candidate data.",
+    "The site is hosted using Vercel. PostgreSQL records are stored through Supabase. Resend processes transactional email. Cloudflare Turnstile helps protect registration, login and email-request endpoints from abuse. We may maintain a restricted Google Sheets copy using Google Apps Script for the same event administration purposes. Only authorised organisers may access it. These services may process information outside Sri Lanka under their service arrangements. We do not sell candidate data.",
   ],
   [
     "Security and browser storage",
@@ -28,11 +28,11 @@ const sections = [
   ],
   [
     "Retention and deletion",
-    `Candidate data is retained for ${privacy.retentionDaysAfterEvent} days after Industrial Week, then deleted or anonymised. The organising team must include associated consent, verification and pending email records, Google Sheets copies and organiser exports in this process. Provider backups and spreadsheet version history may retain copies until normal expiry. Minimal administrative audit records may remain to document authorised actions. The final event date will be announced separately.`,
+    `Candidate data is retained for ${privacy.retentionDaysAfterEvent} days after Industrial Week, then deleted or anonymised. We include associated consent, verification and pending email records, Google Sheets copies and organiser exports in this process. Provider backups and spreadsheet version history may retain copies until normal expiry. Minimal administrative audit records may remain to document authorised actions. The final event date will be announced separately.`,
   ],
   [
     "Your requests and choices",
-    "Contact the organising team to request access, correction or deletion, or to change your event-update preference. We may request enough information to verify the request and protect other candidates. Joining an optional WhatsApp community is separate and subject to WhatsApp's privacy practices.",
+    "Contact us to request access, correction or deletion, or to change your event-update preference. We may request enough information to verify the request and protect other candidates. Joining an optional WhatsApp community is separate and subject to WhatsApp's privacy practices.",
   ],
   [
     "Notice changes",
@@ -57,7 +57,7 @@ export function PrivacyNoticeContent() {
         ))}
       </div>
       <section className="mt-9 rounded-2xl border border-primary/20 bg-primary/5 p-5">
-        <h2 className="font-semibold">Contact the organisers</h2>
+        <h2 className="font-semibold">Contact us</h2>
         <a
           href={`mailto:${privacy.contactEmail}`}
           className="mt-2 inline-flex min-h-11 items-center text-sm break-all text-primary underline"

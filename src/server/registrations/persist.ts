@@ -36,7 +36,7 @@ export async function persistRegistration(
       throw new AppError(
         "CONFLICT",
         409,
-        "This registration is no longer active. Start a new registration or contact the organisers.",
+        "This registration is no longer active. Start a new registration or contact us.",
       );
     if (record.requestHash !== requestHash)
       throw new AppError(
@@ -242,7 +242,7 @@ export async function persistRegistration(
       throw new AppError(
         "CONFLICT",
         409,
-        "A registration already exists for this email address. To change your details, please contact the organisers.",
+        "A registration already exists for this email address. To change your details, please contact us.",
       );
     }
     throw new AppError(

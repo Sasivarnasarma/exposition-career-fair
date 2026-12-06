@@ -91,7 +91,7 @@ export default function NotFound() {
             href={`mailto:${site.contactEmail}`}
             className="inline-flex min-h-11 items-center gap-2 self-start rounded-lg transition-colors hover:text-primary"
           >
-            Contact the organisers
+            Contact us
             <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
           </a>
         )}

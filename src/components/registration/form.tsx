@@ -586,7 +586,7 @@ export function RegistrationForm({
                       <p className="mb-8 text-sm leading-7 text-muted-foreground">
                         {
                           [
-                            "Start with the best way for the organisers to reach you.",
+                            "Start with the best way for us to reach you.",
                             "Your institution and programme do not need to be listed to register.",
                             "Choose the paths that match your interests and ambitions.",
                             "Take a moment to check your details before sending them.",

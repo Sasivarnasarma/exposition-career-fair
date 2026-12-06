@@ -29,7 +29,7 @@ const copy: Record<EmailKind, Copy> = {
     eyebrow: "Registration confirmed",
     heading: "You are pre-registered.",
     introduction:
-      "Your registration for the industry interview programme at Industrial Week 2027 has been saved. Please verify your email address so the organising team can confirm that it belongs to you.",
+      "Your registration for the industry interview programme at Industrial Week 2027 has been saved. Please verify your email address so we can confirm that it belongs to you.",
     action: "Verify my email",
     explanation:
       "Pre-registration and email verification are separate steps. Every registered participant can take part in an interview at Industrial Week. Employment is not guaranteed.",

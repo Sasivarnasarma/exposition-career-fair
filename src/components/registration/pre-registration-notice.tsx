@@ -69,12 +69,11 @@ export function PreRegistrationNotice() {
           </Dialog.Title>
           <Dialog.Description className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
             This form pre-registers you for the industry interview programme.
-            The organising team will share final registration instructions
-            later.
+            We’ll share final registration instructions later.
           </Dialog.Description>
           <p className="mt-4 text-sm leading-7 text-muted-foreground">
             After submitting, verify your email and keep your registration
-            reference. Check your inbox for further instructions from the team.
+            reference. Check your inbox for further instructions from us.
           </p>
           <Dialog.Close asChild>
             <Button className="mt-7 w-full">

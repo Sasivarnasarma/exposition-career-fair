@@ -185,9 +185,9 @@ export default function Home() {
               </h2>
             </div>
             <p className="max-w-lg self-end text-sm leading-7 text-muted-foreground sm:text-base">
-              Introduce yourself to the organising team, choose the career paths
-              that interest you and confirm your email. You can review
-              everything before submitting.
+              Introduce yourself to us, choose the career paths that interest
+              you and confirm your email. You can review everything before
+              submitting.
             </p>
           </div>
           <ol className="mt-9 grid divide-y divide-border rounded-2xl border border-border bg-card px-6 md:grid-cols-3 md:divide-x md:divide-y-0 md:px-0">
@@ -239,8 +239,7 @@ export default function Home() {
               Make room for your next opportunity.
             </h2>
             <p className="mt-4 max-w-[56ch] text-sm leading-7 text-muted-foreground">
-              Tell the organising team about yourself and the opportunities you
-              are looking for.
+              Tell us about yourself and the opportunities you are looking for.
             </p>
           </div>
           <div className="flex flex-col items-start gap-3 max-sm:[&>a:first-child]:w-full">
