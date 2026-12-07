@@ -9,6 +9,7 @@ import { DM_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { ConsoleGreeting } from "@/components/providers/console-greeting";
 import { QaWebVitals } from "@/components/providers/qa-web-vitals";
+import { WebAnalytics } from "@/components/providers/web-analytics";
 import "./globals.css";
 
 const interfaceFont = DM_Sans({
@@ -81,6 +82,7 @@ export default function RootLayout({
         </a>
         <MotionProvider>{children}</MotionProvider>
         <ConsoleGreeting />
+        {process.env.VERCEL_ENV === "production" && <WebAnalytics />}
         {process.env.NODE_ENV === "development" &&
           process.env.EXPOSITION_QA === "true" && <QaWebVitals />}
       </body>

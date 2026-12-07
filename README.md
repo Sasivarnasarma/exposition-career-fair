@@ -228,6 +228,10 @@ Use `EXPOSITION_QA=true` for an isolated `.next-qa` development cache. Its optio
 
 Vercel builds use `.next`. Local production builds use `.next-production` so an active development server can retain its cache. The deployment includes a daily email recovery cron in [vercel.json](vercel.json).
 
+### Visitor analytics
+
+Vercel Web Analytics records public page views on production deployments only. Enable Web Analytics in the Vercel project, deploy, then visit a public page to check collection. Administrator and unknown routes are excluded; tracked page URLs omit query strings and fragments. No custom events or candidate form values are sent. Local development and preview deployments do not load the analytics component.
+
 ### Search and sharing
 
 The canonical origin is [careerfair.exposition.lk](https://careerfair.exposition.lk). Public pages include canonical URLs, Open Graph and Twitter metadata, a branded 1200×630 share image, a favicon and device icons.
