@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...publicPageMetadata(
     "/register",
     `Register | ${site.name} ${site.year}`,
-    "Register for industry interviews at Industrial Week 2027. Add your contact details, academic background and career preferences. Candidates do not need an account.",
+    "Register for industry interviews at Industrial Week 2027. Add your contact details, academic background and career preferences.",
   ),
   robots: { index: false, follow: false },
 };

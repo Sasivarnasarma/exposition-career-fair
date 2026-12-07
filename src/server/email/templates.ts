@@ -39,9 +39,9 @@ const copy: Record<EmailKind, Copy> = {
   CANDIDATE_VERIFICATION: {
     subject: "Verify your Industrial Week 2027 registration email",
     eyebrow: "Email verification",
-    heading: "One more step.",
+    heading: "Verify your email address.",
     introduction:
-      "Use the link below to verify the email address on your Industrial Week pre-registration. Your saved registration remains separate from its email-verification status.",
+      "Use the link below to verify the email address you used to pre-register for Industrial Week. Your registration has already been saved.",
     action: "Verify my email",
     explanation:
       "Email verification confirms ownership of this address. Every registered participant can take part in an interview at Industrial Week. Employment is not guaranteed.",

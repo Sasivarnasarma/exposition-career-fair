@@ -24,7 +24,7 @@ Built for Exposition Issue 22 at the University of Kelaniya, in collaboration wi
 
 ### For candidates
 
-An accessible, responsive four-step form collects personal details, academic background and career preferences. Candidates review their information, complete a security check and receive a registration reference. No candidate account is required.
+An accessible, responsive four-step form collects personal details, academic background and career preferences. Candidates review their information, complete a security check and receive a registration reference.
 
 - Searchable university suggestions with free-text entry for unlisted institutions.
 - Multiple career interests and opportunity types, with one first preference.

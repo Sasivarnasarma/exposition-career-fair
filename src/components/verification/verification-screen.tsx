@@ -8,7 +8,6 @@ import {
   LoaderCircle,
   MailCheck,
   RotateCw,
-  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -195,10 +194,6 @@ export function VerificationScreen() {
               <MailCheck aria-hidden className="size-6" />
             )}
           </div>
-          <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-            <ShieldCheck aria-hidden className="size-4 text-primary" />
-            No account needed
-          </span>
         </div>
         <p className="eyebrow">Exposition Industrial Week</p>
         <h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
@@ -207,7 +202,7 @@ export function VerificationScreen() {
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
           {verified
             ? "We’ve confirmed this email address for your registration."
-            : "Verify the address used for your Industrial Week pre-registration. This confirms email ownership; it does not create a candidate account."}
+            : "Verify the email address you used to pre-register for Industrial Week."}
         </p>
         <div
           ref={status}
