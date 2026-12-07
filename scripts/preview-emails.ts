@@ -11,25 +11,25 @@ function previewEmails() {
     {
       kind: "REGISTRATION_CONFIRMATION",
       actionUrl:
-        "https://careerfair.example.org/verify-email#token=placeholder",
+        "https://industrialweek.example.org/verify-email#token=placeholder",
       name: "registration-confirmation",
     },
     {
       kind: "CANDIDATE_VERIFICATION",
       actionUrl:
-        "https://careerfair.example.org/verify-email#token=placeholder",
+        "https://industrialweek.example.org/verify-email#token=placeholder",
       name: "candidate-verification",
     },
     {
       kind: "ADMIN_INVITATION",
       actionUrl:
-        "https://careerfair.example.org/admin/accept-invitation#token=placeholder",
+        "https://industrialweek.example.org/admin/accept-invitation#token=placeholder",
       name: "admin-invitation",
     },
     {
       kind: "ADMIN_PASSWORD_RESET",
       actionUrl:
-        "https://careerfair.example.org/admin/reset-password#token=placeholder",
+        "https://industrialweek.example.org/admin/reset-password#token=placeholder",
       name: "admin-password-reset",
     },
   ];

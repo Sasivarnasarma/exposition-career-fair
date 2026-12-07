@@ -18,7 +18,7 @@ function configureChallenge() {
   Object.assign(process.env, { NODE_ENV: "test" });
   process.env.TURNSTILE_SECRET_KEY = "fixture-secret";
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "fixture-site-key";
-  process.env.TURNSTILE_ALLOWED_HOSTNAMES = "careerfair.example.org";
+  process.env.TURNSTILE_ALLOWED_HOSTNAMES = "industrialweek.example.org";
 }
 test("administrator policy rejects absent, unknown and disabled roles", () => {
   const permissions: AdminPermission[] = [
@@ -63,9 +63,9 @@ test("auth configuration requires secrets, exact origin and production HTTPS", (
     authSettings({
       ...source,
       NODE_ENV: "production",
-      BETTER_AUTH_URL: "https://careerfair.example.org",
+      BETTER_AUTH_URL: "https://industrialweek.example.org",
     }).origin,
-    "https://careerfair.example.org",
+    "https://industrialweek.example.org",
   );
 });
 test("Turnstile configuration fails closed and rejects public test keys in production", () => {
@@ -94,7 +94,7 @@ test("real-key verification checks success, exact hostname and action", async (t
   configureChallenge();
   let value: unknown = {
     success: true,
-    hostname: "careerfair.example.org",
+    hostname: "industrialweek.example.org",
     action: "admin-login",
   };
   t.mock.method(globalThis, "fetch", async () => Response.json(value));
@@ -104,10 +104,10 @@ test("real-key verification checks success, exact hostname and action", async (t
     { success: true, hostname: "attacker.example.org", action: "admin-login" },
     {
       success: true,
-      hostname: "careerfair.example.org",
+      hostname: "industrialweek.example.org",
       action: "registration",
     },
-    { success: true, hostname: "careerfair.example.org" },
+    { success: true, hostname: "industrialweek.example.org" },
     {},
   ]) {
     value = invalid;

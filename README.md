@@ -14,7 +14,7 @@ Built for Exposition Issue 22 at the University of Kelaniya, in collaboration wi
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?logo=postgresql&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-f69220?logo=pnpm&logoColor=black)
 
-[Industrial Week](https://careerfair.exposition.lk) · [Exposition](https://exposition.lk) · [Get started](#get-started) · [Configuration](#configuration) · [Deployment](#deployment)
+[Industrial Week](https://industrialweek.exposition.lk) · [Exposition](https://exposition.lk) · [Get started](#get-started) · [Configuration](#configuration) · [Deployment](#deployment)
 
 </div>
 
@@ -234,7 +234,7 @@ Vercel Web Analytics records public page views on production deployments only. E
 
 ### Search and sharing
 
-The canonical origin is [careerfair.exposition.lk](https://careerfair.exposition.lk). Public pages include canonical URLs, Open Graph and Twitter metadata, a branded 1200×630 share image, a favicon and device icons.
+The canonical origin is [industrialweek.exposition.lk](https://industrialweek.exposition.lk). Public pages include canonical URLs, Open Graph and Twitter metadata, a branded 1200×630 share image, a favicon and device icons.
 
 - `/sitemap.xml` lists the homepage and Privacy Notice.
 - `/robots.txt` provides crawl guidance; it does not replace access control.

@@ -60,7 +60,7 @@ export function migrationCaCertificateFile(
       ? resolve(source.DATABASE_CA_CERT_FILE)
       : undefined;
   // Prisma's migration engine accepts a file, so materialize the environment value temporarily.
-  const directory = mkdtempSync(join(tmpdir(), "career-fair-ca-"));
+  const directory = mkdtempSync(join(tmpdir(), "industrial-week-ca-"));
   const certificateFile = join(directory, "database-ca.pem");
   process.once("exit", () => {
     rmSync(certificateFile, { force: true });

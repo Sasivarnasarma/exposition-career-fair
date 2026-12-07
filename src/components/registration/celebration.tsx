@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-const storageKey = "exposition-career-fair:celebration";
+const storageKey = "exposition-industrial-week:celebration";
 const pieces = Array.from({ length: 28 }, (_, index) => ({
   left: (index * 37) % 100,
   drift: ((index * 19) % 31) - 15,

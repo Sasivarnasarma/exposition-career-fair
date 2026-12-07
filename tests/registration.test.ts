@@ -167,7 +167,7 @@ test("registration envelopes require fresh challenge and idempotency key", () =>
   );
 });
 test("development registration preview cannot enable production registration", () => {
-  process.env.NEXT_PUBLIC_APP_URL = "https://careerfair.example.org";
+  process.env.NEXT_PUBLIC_APP_URL = "https://industrialweek.example.org";
   process.env.REGISTRATION_DEV_PREVIEW = "true";
   Object.assign(process.env, { NODE_ENV: "production" });
   const wasOpen = site.registrationOpen;

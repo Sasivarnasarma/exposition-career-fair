@@ -48,7 +48,7 @@ test("email encryption round-trips structured payloads with fresh authenticated 
   const value = {
     to: "recipient@example.org",
     actionUrl:
-      "https://careerfair.example.org/verify-email#token=fixture-private-token",
+      "https://industrialweek.example.org/verify-email#token=fixture-private-token",
     nested: { enabled: true },
   };
   const first = encryptEmailPayload(value);
@@ -139,8 +139,8 @@ test("email application origin is exact and production requires HTTPS", () => {
     NEXT_PUBLIC_APP_URL: "http://example.org",
   });
   assert.throws(emailAppOrigin);
-  process.env.NEXT_PUBLIC_APP_URL = "https://careerfair.example.org";
-  assert.equal(emailAppOrigin(), "https://careerfair.example.org");
+  process.env.NEXT_PUBLIC_APP_URL = "https://industrialweek.example.org";
+  assert.equal(emailAppOrigin(), "https://industrialweek.example.org");
   delete process.env.EMAIL_DELIVERY_ENABLED;
   assert.equal(deliveryEnabled(), false);
   process.env.EMAIL_DELIVERY_ENABLED = "true";

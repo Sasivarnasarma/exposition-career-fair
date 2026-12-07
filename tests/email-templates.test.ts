@@ -4,7 +4,8 @@ import { renderEmail, type EmailKind } from "../src/server/email/templates";
 
 const base = {
   recipientName: "Example Candidate",
-  actionUrl: "https://careerfair.example.org/verify-email#token=example-token",
+  actionUrl:
+    "https://industrialweek.example.org/verify-email#token=example-token",
   reference: "EXPO-2027-EXAMPLE",
   mainWebsite: "https://exposition.lk",
 };
@@ -51,7 +52,7 @@ test("untrusted names, references and URL attributes are HTML escaped", () => {
     kind: "REGISTRATION_CONFIRMATION",
     recipientName: '<img src=x onerror="alert(1)"> & visitor',
     reference: '<svg onload="alert(1)">',
-    actionUrl: "https://careerfair.example.org/verify-email?one=1&two=2",
+    actionUrl: "https://industrialweek.example.org/verify-email?one=1&two=2",
   });
   assert.ok(!message.html.includes("<img src=x"));
   assert.ok(!message.html.includes("<svg onload"));
@@ -134,7 +135,7 @@ test("email header and footer preserve branding, public organiser details and sa
       ...base,
       kind,
       actionUrl:
-        "https://careerfair.example.org/admin/reset-password?token=fixture-token#private",
+        "https://industrialweek.example.org/admin/reset-password?token=fixture-token#private",
       logoUrl: "https://assets.example.org/brand/exposition-issue-22.svg",
     });
     assert.match(message.html, /email-header/);
@@ -149,12 +150,12 @@ test("email header and footer preserve branding, public organiser details and sa
     );
     assert.match(
       message.html,
-      /href="https:\/\/careerfair\.example\.org\/privacy"/,
+      /href="https:\/\/industrialweek\.example\.org\/privacy"/,
     );
     assert.match(message.html, /href="mailto:exposition\.mit@gmail\.com"/);
     assert.match(
       message.text,
-      /Privacy notice: https:\/\/careerfair\.example\.org\/privacy/,
+      /Privacy notice: https:\/\/industrialweek\.example\.org\/privacy/,
     );
     assert.match(message.text, /transactional email/);
     assert.ok(!message.html.includes("unsubscribe"));

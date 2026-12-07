@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "./site";
 
-export const canonicalOrigin = "https://careerfair.exposition.lk";
+export const canonicalOrigin = "https://industrialweek.exposition.lk";
 export const siteDescription = `Meet employers and take part in industry interviews at Industrial Week ${site.year}, organised by IMSSA at the University of Kelaniya in collaboration with IEEE Sri Lanka.`;
 export const socialImage = {
   url: "/images/brand/industrial-week-social.png",
