@@ -35,26 +35,25 @@ export function SiteHeader() {
         aria-label="Main navigation"
         className="grid min-h-24 grid-cols-1 items-center gap-4 border-b border-border py-5 min-[540px]:flex min-[540px]:flex-wrap min-[540px]:justify-between min-[540px]:gap-3 sm:py-6"
       >
-        <div className="flex w-full shrink-0 items-center justify-between gap-3 min-[380px]:gap-5 min-[540px]:w-auto min-[540px]:justify-start">
+        <div className="grid w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-3 min-[540px]:flex min-[540px]:w-auto min-[540px]:gap-4 sm:gap-5">
           <Brand />
-          <div className="border-l border-border pl-3 min-[380px]:pl-5">
+          <div className="min-w-0 min-[540px]:border-l min-[540px]:border-border min-[540px]:pl-4 sm:pl-5">
             <p className="mb-1.5 text-xs leading-4 text-muted-foreground">
-              <span className="sm:hidden">In collaboration</span>
-              <span className="hidden sm:inline">In collaboration with</span>
+              In collaboration with
             </p>
             <a
               href="https://www.ieee.lk/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="IEEE Sri Lanka Section (opens in a new tab)"
-              className="flex min-h-11 w-28 items-center rounded-lg border border-primary/40 bg-white px-2 py-1.5 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:w-32 sm:px-3"
+              className="flex min-h-11 w-full max-w-64 items-center rounded-lg border border-primary/85 bg-white px-2 py-2 hover:border-primary hover:shadow-md hover:shadow-primary/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 min-[540px]:w-52 min-[540px]:px-3 lg:w-64"
             >
               <Image
-                src="/images/brand/ieee-sri-lanka.png"
-                alt="IEEE Sri Lanka Section"
-                width={1001}
-                height={400}
-                sizes="(min-width: 640px) 102px, 94px"
+                src="/images/brand/ieee-sri-lanka-primary.png"
+                alt=""
+                width={3703}
+                height={556}
+                sizes="(min-width: 1024px) 230px, (min-width: 540px) 182px, (min-width: 480px) 238px, calc(60vw - 49px)"
                 loading="eager"
                 className="h-auto w-full"
               />
@@ -75,7 +74,7 @@ export function SiteHeader() {
             Industrial Week
           </Link>
         ) : (
-          <div className="flex w-full flex-wrap items-center gap-2 min-[540px]:ml-auto min-[540px]:w-auto">
+          <div className="hidden flex-wrap items-center gap-2 min-[540px]:ml-auto min-[540px]:flex">
             <div className="hidden items-center gap-5 xl:flex">
               <Link
                 href="/#how-it-works"
@@ -101,10 +100,7 @@ export function SiteHeader() {
               Visit Exposition
               <ArrowUpRight aria-hidden="true" />
             </a>
-            <RegistrationLink
-              compact
-              className="w-full text-sm min-[540px]:w-auto"
-            />
+            <RegistrationLink compact className="text-sm" />
           </div>
         )}
       </nav>
