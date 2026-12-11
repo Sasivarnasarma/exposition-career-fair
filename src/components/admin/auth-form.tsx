@@ -1,18 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Turnstile } from "@/components/security/turnstile";
+import { adminReturnPath } from "@/shared/admin-return";
 
 type Mode = "login" | "forgot" | "reset";
 export function AuthForm({ mode }: { mode: Mode }) {
   const params = useSearchParams();
-  const router = useRouter();
   const [token, setToken] = useState("");
   const onToken = useCallback((value: string) => setToken(value), []);
   const [challenge, setChallenge] = useState(0);
@@ -97,8 +97,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 : "Unable to complete this request. Check your details and try a new security check.",
         );
       } else if (mode === "login") {
-        router.replace("/admin");
-        router.refresh();
+        const destinations = params.getAll("next");
+        const destination =
+          destinations.length === 1 ? adminReturnPath(destinations[0]) : null;
+        // Make a fresh request with the new session cookie.
+        window.location.replace(destination ?? "/admin");
         return;
       } else {
         setSuccess(true);

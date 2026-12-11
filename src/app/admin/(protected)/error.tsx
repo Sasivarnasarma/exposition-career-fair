@@ -1,7 +1,7 @@
 "use client";
-import Link from "next/link";
 import { TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { adminSessionLogin } from "@/shared/admin-return";
 export default function WorkspaceError({ reset }: { reset: () => void }) {
   return (
     <section className="rounded-2xl border border-border bg-card px-6 py-12 sm:px-10">
@@ -16,8 +16,14 @@ export default function WorkspaceError({ reset }: { reset: () => void }) {
       </p>
       <div className="mt-7 flex flex-wrap gap-3">
         <Button onClick={reset}>Try again</Button>
-        <Button asChild variant="outline">
-          <Link href="/admin/login">Sign in again</Link>
+        <Button
+          variant="outline"
+          onClick={() => {
+            const { pathname, search } = window.location;
+            window.location.assign(adminSessionLogin(pathname + search));
+          }}
+        >
+          Sign in again
         </Button>
       </div>
     </section>

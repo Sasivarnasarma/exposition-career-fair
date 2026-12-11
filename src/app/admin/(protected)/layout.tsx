@@ -7,13 +7,16 @@ import { authenticatedAdmin } from "@/server/auth/permissions";
 import { WorkspaceNav } from "@/components/admin/workspace-nav";
 import { WorkspaceLoading } from "@/components/admin/workspace-loading";
 import { SignOut } from "@/components/admin/sign-out";
+import { adminReturnHeader, adminSessionLogin } from "@/shared/admin-return";
 
 export const instant = false;
 
 async function AccessBoundary({ children }: { children: React.ReactNode }) {
   await connection();
-  const admin = await authenticatedAdmin(await headers());
-  if (!admin) redirect("/admin/login?reason=session");
+  const requestHeaders = await headers();
+  const admin = await authenticatedAdmin(requestHeaders);
+  if (!admin)
+    redirect(adminSessionLogin(requestHeaders.get(adminReturnHeader)));
   return (
     <div className="site-container grid flex-1 gap-6 border-t border-border pt-5 pb-10 lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-12 lg:pt-8">
       <aside className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-8 lg:self-start">
