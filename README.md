@@ -170,6 +170,15 @@ Submission requires an enabled site flag in `src/config/site.ts`, an open databa
 
 Google Sheets mirroring is optional and disabled by default. It uses signed Apps Script requests and a durable database queue. New registrations, verification and deletion/restoration changes sync one way; Google Sheets edits do not update the app. See the [Google Sheets setup and recovery guide](integrations/google-sheets/README.md). Admins can review delivery status and retry failed jobs; only the super administrator can import existing event registrations. The private sheet and any downloads follow the event retention policy.
 
+## Telegram registration alerts
+
+1. Create a bot with [BotFather](https://t.me/BotFather). Add it to a private group for authorised organisers and give it permission to send messages.
+2. Send a command addressed to the bot in the group. Use the Bot API's [getUpdates method](https://core.telegram.org/bots/api#getupdates) to find the negative `message.chat.id` for that group. Keep the token private.
+3. Before enabling live alerts, update the registration privacy notice to cover Telegram and apply the event's retention period to the group messages.
+4. Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in the Vercel Production environment. Set `TELEGRAM_NOTIFICATIONS_ENABLED=true` and redeploy. For local testing, use a separate private test group and dummy registrations.
+
+Each new registration triggers one delivery attempt after the registration response. The message contains the candidate's name, institution, degree, graduation year, first preference, reference and a link to the signed-in admin record. Vercel Preview deployments skip Telegram delivery. The application logs Telegram delivery failures and continues processing registrations.
+
 ## Email delivery
 
 Registration data, consent and confirmation-email work are saved in one transaction. The request schedules an immediate delivery attempt after returning its response, so temporary email failures do not undo a saved registration.
