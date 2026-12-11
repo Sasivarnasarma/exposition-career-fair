@@ -67,7 +67,6 @@ export async function sendTelegramRegistration(
       body: JSON.stringify({
         chat_id: settings.chatId,
         parse_mode: "HTML",
-        protect_content: true,
         link_preview_options: { is_disabled: true },
         text: [
           "📥 <b>New pre-registration</b>",

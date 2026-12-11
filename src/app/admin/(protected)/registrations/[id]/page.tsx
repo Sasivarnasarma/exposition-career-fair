@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { connection } from "next/server";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -20,6 +20,8 @@ import {
 import { getCandidateDetail } from "@/server/admin/candidates";
 import { RegistrationActions } from "@/components/admin/registration-actions";
 import { getDatabase } from "@/server/db";
+import { AppError } from "@/server/http/errors";
+import { adminReturnHeader, adminSessionLogin } from "@/shared/admin-return";
 import { sheetStateLabel } from "@/shared/sheets";
 import { sheetConfiguration } from "@/server/sheets/admin";
 import { SheetsControls } from "@/components/admin/sheets-controls";
@@ -127,7 +129,14 @@ const stateLabels: Record<string, string> = {
 async function Registration({ params }: { params: Promise<{ id: string }> }) {
   await connection();
   const { id } = await params;
-  const candidate = await getCandidateDetail(await headers(), id);
+  const requestHeaders = await headers();
+  const candidate = await getCandidateDetail(requestHeaders, id).catch(
+    (error: unknown) => {
+      if (error instanceof AppError && error.code === "FORBIDDEN")
+        redirect(adminSessionLogin(requestHeaders.get(adminReturnHeader)));
+      throw error;
+    },
+  );
   if (!candidate) notFound();
   const sheetSync = await getDatabase().sheetSyncJob.findUnique({
     where: { registrationId: id },

@@ -38,7 +38,7 @@ test("Telegram alerts require opt-in and a numeric group ID, and skip previews",
   );
 });
 
-test("Telegram sends a protected message with escaped text and an admin record link", async (t) => {
+test("Telegram sends a shareable message with escaped text and an admin record link", async (t) => {
   const send = t.mock.method(globalThis, "fetch", async () =>
     Response.json({ ok: true }),
   );
@@ -57,7 +57,7 @@ test("Telegram sends a protected message with escaped text and an admin record l
   assert.equal(request.method, "POST");
   assert.equal(request.redirect, "error");
   assert.equal(body.chat_id, settings.chatId);
-  assert.equal(body.protect_content, true);
+  assert.equal(Object.hasOwn(body, "protect_content"), false);
   assert.equal(body.link_preview_options.is_disabled, true);
   assert.ok(
     body.text.includes("Example &lt;b&gt;candidate&lt;/b&gt; &amp; Co"),
